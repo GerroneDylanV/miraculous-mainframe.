@@ -13,8 +13,8 @@
   --blue: #00c8ff;
   --cyan: #00fff0;
   --bg: #030914;
-  --panel: rgba(5, 25, 45, .88);
-  --border: rgba(0, 200, 255, .28);
+  --panel: rgba(5,25,45,.88);
+  --border: rgba(0,200,255,.28);
   --text: #d8f7ff;
   --muted: #6c9bad;
 }
@@ -27,8 +27,8 @@ body {
   color: var(--text);
   background:
     radial-gradient(ellipse at 50% 0%, #103b5c 0%, transparent 50%),
-    linear-gradient(135deg, #020611, #06182b 60%, #020611);
-  font-family: 'Rajdhani', sans-serif;
+    linear-gradient(135deg,#020611,#06182b 60%,#020611);
+  font-family: Rajdhani,sans-serif;
   overflow-x: hidden;
 }
 
@@ -39,8 +39,8 @@ body::before {
   pointer-events: none;
   opacity: .18;
   background-image:
-    linear-gradient(rgba(0,200,255,.12) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(0,200,255,.12) 1px, transparent 1px);
+    linear-gradient(rgba(0,200,255,.12) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(0,200,255,.12) 1px,transparent 1px);
   background-size: 35px 35px;
 }
 
@@ -50,16 +50,16 @@ header {
   align-items: center;
   justify-content: space-between;
   gap: 15px;
-  padding: 18px 25px;
+  padding: 16px 22px;
   border-bottom: 1px solid var(--border);
-  background: rgba(0, 8, 20, .8);
+  background: rgba(0,8,20,.85);
 }
 
 .logo {
-  font-family: Orbitron, sans-serif;
-  font-size: 19px;
+  font-family: Orbitron,sans-serif;
+  font-size: 18px;
   font-weight: 800;
-  letter-spacing: 3px;
+  letter-spacing: 2px;
   color: var(--cyan);
   text-shadow: 0 0 15px var(--blue);
 }
@@ -67,13 +67,17 @@ header {
 .header-right {
   text-align: right;
   color: var(--muted);
-  font-size: 13px;
+  font-size: 12px;
 }
 
-#clock {
+#clock,#batteryInfo {
   color: var(--cyan);
-  font-family: Orbitron, sans-serif;
+  font-family: Orbitron,sans-serif;
 }
+
+#batteryInfo { font-size: 12px; }
+
+#batteryStatus { font-size: 11px; }
 
 .layout {
   display: grid;
@@ -84,7 +88,7 @@ header {
 nav {
   padding: 22px 12px;
   border-right: 1px solid var(--border);
-  background: rgba(0, 10, 25, .7);
+  background: rgba(0,10,25,.7);
 }
 
 .nav-label {
@@ -102,18 +106,17 @@ nav button {
   border-radius: 7px;
   color: #9bc8d8;
   background: transparent;
-  font: 600 15px Rajdhani, sans-serif;
+  font: 600 15px Rajdhani,sans-serif;
   text-align: left;
   cursor: pointer;
   transition: .2s;
 }
 
-nav button:hover,
-nav button.active {
+nav button:hover,nav button.active {
   color: var(--cyan);
   border-color: var(--border);
-  background: rgba(0, 200, 255, .1);
-  box-shadow: inset 3px 0 var(--cyan), 0 0 15px rgba(0,200,255,.08);
+  background: rgba(0,200,255,.1);
+  box-shadow: inset 3px 0 var(--cyan);
 }
 
 main {
@@ -129,25 +132,22 @@ main {
   to { opacity: 1; transform: translateY(0); }
 }
 
-h1, h2, h3 {
-  font-family: Orbitron, sans-serif;
+h1,h2,h3 {
+  font-family: Orbitron,sans-serif;
   font-weight: 600;
 }
 
 h1 {
   color: var(--cyan);
-  font-size: clamp(20px, 3vw, 29px);
+  font-size: clamp(20px,3vw,29px);
   letter-spacing: 2px;
 }
 
-.subtitle {
-  color: var(--muted);
-  margin-top: -8px;
-}
+.subtitle { color: var(--muted); margin-top: -8px; }
 
 .grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+  grid-template-columns: repeat(auto-fit,minmax(190px,1fr));
   gap: 15px;
   margin-top: 22px;
 }
@@ -169,28 +169,25 @@ h1 {
 }
 
 .big-number {
-  font-family: Orbitron, sans-serif;
+  font-family: Orbitron,sans-serif;
   color: var(--cyan);
   font-size: 27px;
 }
 
-.status {
-  color: #42ffad;
-  font-weight: bold;
-}
+.status { color: #42ffad; font-weight: bold; }
 
-button.action {
+.action {
   padding: 11px 17px;
   margin: 5px 3px 5px 0;
   border: 1px solid var(--blue);
   border-radius: 5px;
   color: var(--cyan);
-  background: rgba(0, 200, 255, .09);
-  font: 600 14px Rajdhani, sans-serif;
+  background: rgba(0,200,255,.09);
+  font: 600 14px Rajdhani,sans-serif;
   cursor: pointer;
 }
 
-button.action:hover {
+.action:hover {
   color: #00121c;
   background: var(--cyan);
   box-shadow: 0 0 18px var(--blue);
@@ -205,7 +202,7 @@ input {
   outline: none;
   color: white;
   background: #061627;
-  font: 15px Rajdhani, sans-serif;
+  font: 15px Rajdhani,sans-serif;
 }
 
 .output {
@@ -221,16 +218,16 @@ input {
 
 .radar {
   position: relative;
-  width: min(240px, 75vw);
+  width: min(240px,75vw);
   aspect-ratio: 1;
   margin: 15px auto;
   border: 2px solid rgba(0,255,240,.5);
   border-radius: 50%;
   overflow: hidden;
   background:
-    linear-gradient(90deg, transparent 49.5%, #00fff044 50%, transparent 50.5%),
-    linear-gradient(transparent 49.5%, #00fff044 50%, transparent 50.5%),
-    repeating-radial-gradient(circle, transparent 0 28px, #00fff044 29px 30px);
+    linear-gradient(90deg,transparent 49.5%,#00fff044 50%,transparent 50.5%),
+    linear-gradient(transparent 49.5%,#00fff044 50%,transparent 50.5%),
+    repeating-radial-gradient(circle,transparent 0 28px,#00fff044 29px 30px);
   box-shadow: 0 0 25px #00c8ff33;
 }
 
@@ -238,7 +235,7 @@ input {
   content: "";
   position: absolute;
   inset: 0;
-  background: conic-gradient(from 0deg, transparent 0 75%, #00fff055 100%);
+  background: conic-gradient(from 0deg,transparent 0 75%,#00fff055 100%);
   animation: spin 4s linear infinite;
   border-radius: 50%;
 }
@@ -279,8 +276,26 @@ input {
   height: 100%;
   width: 78%;
   border-radius: inherit;
-  background: linear-gradient(90deg, #0077ff, var(--cyan));
+  background: linear-gradient(90deg,#0077ff,var(--cyan));
   box-shadow: 0 0 12px var(--cyan);
+}
+
+.battery-meter {
+  width: 100%;
+  height: 12px;
+  margin-top: 12px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  overflow: hidden;
+  background: #102b40;
+}
+
+#batteryBar {
+  height: 100%;
+  width: 0%;
+  background: linear-gradient(90deg,#0077ff,var(--cyan));
+  box-shadow: 0 0 12px var(--cyan);
+  transition: width .5s ease;
 }
 
 footer {
@@ -291,7 +306,7 @@ footer {
   border-top: 1px solid var(--border);
 }
 
-@media(max-width: 700px) {
+@media(max-width:700px) {
   .layout { grid-template-columns: 1fr; }
   nav {
     display: flex;
@@ -309,8 +324,8 @@ footer {
     font-size: 13px;
   }
   main { padding: 17px; }
-  header { padding: 15px; }
-  .logo { font-size: 14px; }
+  header { padding: 13px; }
+  .logo { font-size: 12px; }
 }
 </style>
 </head>
@@ -321,6 +336,8 @@ footer {
   <div class="logo">MIRACULOUS // MAINFRAME</div>
   <div class="header-right">
     <div id="clock">00:00:00</div>
+    <div id="batteryInfo">🔋 Battery: Checking...</div>
+    <div id="batteryStatus">Detecting device...</div>
     <div>SECURE CONNECTION <span class="status">● ONLINE</span></div>
   </div>
 </header>
@@ -350,11 +367,20 @@ footer {
       <div class="big-number">ONLINE</div>
       <p class="status">● All systems operational</p>
     </div>
+
+    <div class="panel">
+      <h3>DEVICE BATTERY</h3>
+      <div class="big-number" id="batteryDashboard">--%</div>
+      <div class="battery-meter"><div id="batteryBar"></div></div>
+      <p id="batteryDashboardStatus">Checking battery...</p>
+    </div>
+
     <div class="panel">
       <h3>ENERGY LEVEL</h3>
       <div class="big-number">87%</div>
       <div class="meter"><span></span></div>
     </div>
+
     <div class="panel">
       <h3>SECURITY</h3>
       <div class="big-number">ACTIVE</div>
@@ -371,7 +397,6 @@ footer {
 <section id="scanner" class="page">
   <h1>IDENTITY SCANNER</h1>
   <p class="subtitle">Virtual scanning and detection interface.</p>
-
   <div class="panel" style="text-align:center">
     <div class="radar"></div>
     <h3 id="scanStatus">SCANNER STANDBY</h3>
@@ -384,29 +409,24 @@ footer {
 <section id="kwami" class="page">
   <h1>KWAMI DATABASE</h1>
   <p class="subtitle">Fictional character information database.</p>
-
   <div class="grid">
     <div class="panel">
-      <h3>TIKKI</h3>
-      <div class="big-number">LADYBUG</div>
+      <h3>TIKKI</h3><div class="big-number">LADYBUG</div>
       <p>Miraculous of Creation</p>
       <button class="action" onclick="showKwami('Tikki','Creation')">VIEW DATA</button>
     </div>
     <div class="panel">
-      <h3>PLAGG</h3>
-      <div class="big-number">CAT</div>
+      <h3>PLAGG</h3><div class="big-number">CAT</div>
       <p>Miraculous of Destruction</p>
       <button class="action" onclick="showKwami('Plagg','Destruction')">VIEW DATA</button>
     </div>
     <div class="panel">
-      <h3>TRIX</h3>
-      <div class="big-number">FOX</div>
+      <h3>TRIXX</h3><div class="big-number">FOX</div>
       <p>Miraculous of Illusion</p>
       <button class="action" onclick="showKwami('Trixx','Illusion')">VIEW DATA</button>
     </div>
     <div class="panel">
-      <h3>WAYZZ</h3>
-      <div class="big-number">TURTLE</div>
+      <h3>WAYZZ</h3><div class="big-number">TURTLE</div>
       <p>Miraculous of Protection</p>
       <button class="action" onclick="showKwami('Wayzz','Protection')">VIEW DATA</button>
     </div>
@@ -417,26 +437,21 @@ footer {
 <section id="powers" class="page">
   <h1>POWER SIMULATOR</h1>
   <p class="subtitle">Simulated Miraculous abilities. No real powers are activated.</p>
-
   <div class="grid">
     <div class="panel">
-      <h3>LUCKY CHARM</h3>
-      <p>Creation ability simulation.</p>
+      <h3>LUCKY CHARM</h3><p>Creation ability simulation.</p>
       <button class="action" onclick="simulatePower('Lucky Charm')">ACTIVATE</button>
     </div>
     <div class="panel">
-      <h3>CATACLYSM</h3>
-      <p>Destruction ability simulation.</p>
+      <h3>CATACLYSM</h3><p>Destruction ability simulation.</p>
       <button class="action" onclick="simulatePower('Cataclysm')">ACTIVATE</button>
     </div>
     <div class="panel">
-      <h3>MIRAGE</h3>
-      <p>Illusion ability simulation.</p>
+      <h3>MIRAGE</h3><p>Illusion ability simulation.</p>
       <button class="action" onclick="simulatePower('Mirage')">ACTIVATE</button>
     </div>
     <div class="panel">
-      <h3>SHELL-TER</h3>
-      <p>Protection ability simulation.</p>
+      <h3>SHELL-TER</h3><p>Protection ability simulation.</p>
       <button class="action" onclick="simulatePower('Shell-ter')">ACTIVATE</button>
     </div>
   </div>
@@ -446,7 +461,6 @@ footer {
 <section id="transform" class="page">
   <h1>TRANSFORMATION CHAMBER</h1>
   <p class="subtitle">Virtual transformation sequence.</p>
-
   <div class="panel" style="text-align:center">
     <div class="big-number" id="transformText">STANDBY</div>
     <p id="transformDescription">Select a virtual transformation.</p>
@@ -458,37 +472,28 @@ footer {
 <section id="assistant" class="page">
   <h1>AI VOICE ASSISTANT</h1>
   <p class="subtitle">Speak or type a command to the virtual assistant.</p>
-
   <div class="panel" style="text-align:center">
     <div class="voice-circle" id="voiceCircle">◉</div>
     <h3 id="voiceStatus">VOICE SYSTEM READY</h3>
-
     <button class="action" onclick="startListening()">🎙 START LISTENING</button>
     <button class="action" onclick="stopListening()">■ STOP</button>
-
     <input id="aiInput" placeholder="Type a command here..." onkeydown="if(event.key==='Enter') askAI()">
     <button class="action" onclick="askAI()">EXECUTE COMMAND</button>
     <button class="action" onclick="toggleSpeech()" id="speechButton">VOICE RESPONSE: ON</button>
-
     <div class="output" id="aiOutput">Assistant initialized. Awaiting your command.</div>
   </div>
-
   <div class="panel" style="margin-top:15px">
     <h3>AVAILABLE COMMANDS</h3>
-    <p>• Hello</p>
-    <p>• System status</p>
-    <p>• Start scan</p>
-    <p>• Show Kwami</p>
-    <p>• Activate power</p>
-    <p>• Transform</p>
-    <p>• What time is it?</p>
+    <p>• Hello</p><p>• System status</p><p>• Start scan</p>
+    <p>• Show Kwami</p><p>• Activate power</p>
+    <p>• Transform</p><p>• What time is it?</p>
+    <p>• Battery status</p>
   </div>
 </section>
 
 <section id="monitor" class="page">
   <h1>SYSTEM MONITOR</h1>
   <p class="subtitle">Live simulated system information.</p>
-
   <div class="grid">
     <div class="panel">
       <h3>CPU USAGE</h3>
@@ -499,6 +504,12 @@ footer {
       <h3>MEMORY</h3>
       <div class="big-number">4.2 GB</div>
       <p>Virtual memory allocation</p>
+    </div>
+    <div class="panel">
+      <h3>DEVICE BATTERY</h3>
+      <div class="big-number" id="batteryMonitor">--%</div>
+      <div class="battery-meter"><div id="batteryBarMonitor"></div></div>
+      <p id="batteryMonitorStatus">Checking battery...</p>
     </div>
     <div class="panel">
       <h3>NETWORK</h3>
@@ -512,15 +523,14 @@ footer {
 </div>
 
 <footer>
-  MIRACULOUS MAINFRAME V3.1 // FICTIONAL INTERFACE SIMULATION
+  MIRACULOUS MAINFRAME V3.2 // FICTIONAL INTERFACE SIMULATION
 </footer>
 
 <script>
-function openPage(id, btn) {
-  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+function openPage(id,btn) {
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
   document.getElementById(id).classList.add('active');
-
-  document.querySelectorAll('nav button').forEach(b => b.classList.remove('active'));
+  document.querySelectorAll('nav button').forEach(b=>b.classList.remove('active'));
   btn.classList.add('active');
 }
 
@@ -528,114 +538,185 @@ function updateClock() {
   document.getElementById('clock').textContent =
     new Date().toLocaleTimeString();
 }
-setInterval(updateClock, 1000);
+setInterval(updateClock,1000);
 updateClock();
 
-function startScan() {
-  document.getElementById('scanStatus').textContent = 'SCANNING...';
-  document.getElementById('scanOutput').textContent = 'Analyzing virtual scan...';
+/* REAL DEVICE BATTERY */
+let deviceBattery = null;
 
-  setTimeout(() => {
-    document.getElementById('scanStatus').textContent = 'SCAN COMPLETE';
-    document.getElementById('scanOutput').textContent =
+async function initializeBattery() {
+  const info = document.getElementById('batteryInfo');
+  const status = document.getElementById('batteryStatus');
+
+  if (!('getBattery' in navigator)) {
+    info.textContent = '🔋 Battery: Unsupported';
+    status.textContent = 'Browser does not provide battery access';
+    updateBatteryDisplay(null);
+    return;
+  }
+
+  try {
+    deviceBattery = await navigator.getBattery();
+    updateBattery();
+
+    deviceBattery.addEventListener('levelchange',updateBattery);
+    deviceBattery.addEventListener('chargingchange',updateBattery);
+    deviceBattery.addEventListener('chargingtimechange',updateBattery);
+    deviceBattery.addEventListener('dischargingtimechange',updateBattery);
+  } catch (error) {
+    info.textContent = '🔋 Battery: Unavailable';
+    status.textContent = 'Battery access is blocked or unavailable';
+    updateBatteryDisplay(null);
+  }
+}
+
+function updateBattery() {
+  if (!deviceBattery) return;
+
+  const percentage = Math.round(deviceBattery.level * 100);
+  const charging = deviceBattery.charging;
+
+  document.getElementById('batteryInfo').textContent =
+    '🔋 Battery: ' + percentage + '%';
+
+  document.getElementById('batteryStatus').textContent =
+    charging ? '⚡ CHARGING' : 'DISCHARGING';
+
+  updateBatteryDisplay(percentage,charging);
+}
+
+function updateBatteryDisplay(percentage,charging=false) {
+  const labels = ['batteryDashboard','batteryMonitor'];
+  const bars = ['batteryBar','batteryBarMonitor'];
+  const statuses = ['batteryDashboardStatus','batteryMonitorStatus'];
+
+  labels.forEach(id => {
+    document.getElementById(id).textContent =
+      percentage === null ? 'N/A' : percentage + '%';
+  });
+
+  bars.forEach(id => {
+    document.getElementById(id).style.width =
+      percentage === null ? '0%' : percentage + '%';
+  });
+
+  statuses.forEach(id => {
+    document.getElementById(id).textContent =
+      percentage === null
+        ? 'Real battery data unavailable in this browser.'
+        : charging ? '⚡ Device is charging' : 'Device is discharging';
+  });
+}
+
+initializeBattery();
+
+/* SCANNER */
+function startScan() {
+  document.getElementById('scanStatus').textContent='SCANNING...';
+  document.getElementById('scanOutput').textContent='Analyzing virtual scan...';
+
+  setTimeout(()=>{
+    document.getElementById('scanStatus').textContent='SCAN COMPLETE';
+    document.getElementById('scanOutput').textContent=
       'Virtual scan complete.\nNo real-world identity or objects were scanned.';
-  }, 1800);
+  },1800);
 }
 
 function resetScan() {
-  document.getElementById('scanStatus').textContent = 'SCANNER STANDBY';
-  document.getElementById('scanOutput').textContent = 'Waiting for scan command...';
+  document.getElementById('scanStatus').textContent='SCANNER STANDBY';
+  document.getElementById('scanOutput').textContent='Waiting for scan command...';
 }
 
-function showKwami(name, power) {
-  document.getElementById('kwamiOutput').textContent =
-    'DATABASE ENTRY: ' + name +
-    '\nMiraculous ability: ' + power +
+/* KWAMI DATABASE */
+function showKwami(name,power) {
+  document.getElementById('kwamiOutput').textContent=
+    'DATABASE ENTRY: '+name+
+    '\nMiraculous ability: '+power+
     '\nStatus: Fictional database record loaded.';
 }
 
+/* POWER SIMULATOR */
 function simulatePower(power) {
-  document.getElementById('powerOutput').textContent =
-    'SIMULATION: ' + power.toUpperCase() +
+  document.getElementById('powerOutput').textContent=
+    'SIMULATION: '+power.toUpperCase()+
     '\nVirtual ability sequence activated.\nSimulation complete.';
 }
 
+/* TRANSFORMATION */
 function transform() {
-  document.getElementById('transformText').textContent = 'TRANSFORMING...';
-  document.getElementById('transformDescription').textContent =
+  document.getElementById('transformText').textContent='TRANSFORMING...';
+  document.getElementById('transformDescription').textContent=
     'Virtual transformation sequence initiated.';
 
-  setTimeout(() => {
-    document.getElementById('transformText').textContent = 'TRANSFORMATION COMPLETE';
-    document.getElementById('transformDescription').textContent =
+  setTimeout(()=>{
+    document.getElementById('transformText').textContent='TRANSFORMATION COMPLETE';
+    document.getElementById('transformDescription').textContent=
       'Virtual character transformation complete.';
-  }, 2200);
+  },2200);
 }
 
 function deTransform() {
-  document.getElementById('transformText').textContent = 'STANDBY';
-  document.getElementById('transformDescription').textContent =
+  document.getElementById('transformText').textContent='STANDBY';
+  document.getElementById('transformDescription').textContent=
     'Virtual transformation ended.';
 }
 
-let speechEnabled = true;
-let recognition = null;
+/* VOICE ASSISTANT */
+let speechEnabled=true;
+let recognition=null;
 
 const SpeechRecognition =
   window.SpeechRecognition || window.webkitSpeechRecognition;
 
 if (SpeechRecognition) {
-  recognition = new SpeechRecognition();
-  recognition.lang = 'en-US';
-  recognition.continuous = false;
-  recognition.interimResults = false;
+  recognition=new SpeechRecognition();
+  recognition.lang='en-US';
+  recognition.continuous=false;
+  recognition.interimResults=false;
 
-  recognition.onstart = () => {
-    document.getElementById('voiceStatus').textContent = 'LISTENING...';
+  recognition.onstart=()=>{
+    document.getElementById('voiceStatus').textContent='LISTENING...';
     document.getElementById('voiceCircle').classList.add('listening');
   };
 
-  recognition.onresult = event => {
-    const transcript = event.results[0][0].transcript;
-    document.getElementById('aiInput').value = transcript;
+  recognition.onresult=event=>{
+    document.getElementById('aiInput').value=
+      event.results[0][0].transcript;
     askAI();
   };
 
-  recognition.onerror = event => {
-    document.getElementById('voiceStatus').textContent =
-      'VOICE ERROR: ' + event.error;
+  recognition.onerror=event=>{
+    document.getElementById('voiceStatus').textContent=
+      'VOICE ERROR: '+event.error;
     document.getElementById('voiceCircle').classList.remove('listening');
   };
 
-  recognition.onend = () => {
+  recognition.onend=()=>{
     document.getElementById('voiceCircle').classList.remove('listening');
-    document.getElementById('voiceStatus').textContent = 'VOICE SYSTEM READY';
+    document.getElementById('voiceStatus').textContent='VOICE SYSTEM READY';
   };
 }
 
 function startListening() {
   if (!recognition) {
-    respond('Speech recognition is not supported in this browser. Try a supported browser or type your command.');
+    respond('Speech recognition is not supported in this browser. Please type your command.');
     return;
   }
 
-  try {
-    recognition.start();
-  } catch (error) {
-    respond('Voice recognition is already active. Please wait.');
-  }
+  try { recognition.start(); }
+  catch(error) { respond('Voice recognition is already active. Please wait.'); }
 }
 
 function stopListening() {
   if (recognition) recognition.stop();
   document.getElementById('voiceCircle').classList.remove('listening');
-  document.getElementById('voiceStatus').textContent = 'VOICE SYSTEM READY';
+  document.getElementById('voiceStatus').textContent='VOICE SYSTEM READY';
 }
 
 function toggleSpeech() {
-  speechEnabled = !speechEnabled;
-  document.getElementById('speechButton').textContent =
-    'VOICE RESPONSE: ' + (speechEnabled ? 'ON' : 'OFF');
+  speechEnabled=!speechEnabled;
+  document.getElementById('speechButton').textContent=
+    'VOICE RESPONSE: '+(speechEnabled?'ON':'OFF');
 
   if (!speechEnabled && window.speechSynthesis) {
     speechSynthesis.cancel();
@@ -643,20 +724,19 @@ function toggleSpeech() {
 }
 
 function respond(message) {
-  document.getElementById('aiOutput').textContent = message;
+  document.getElementById('aiOutput').textContent=message;
 
   if (speechEnabled && 'speechSynthesis' in window) {
     speechSynthesis.cancel();
-    const utterance = new SpeechSynthesisUtterance(message);
-    utterance.rate = 1;
-    utterance.pitch = 0.9;
+    const utterance=new SpeechSynthesisUtterance(message);
+    utterance.rate=1;
+    utterance.pitch=.9;
     speechSynthesis.speak(utterance);
   }
 }
 
 function askAI() {
-  const input = document.getElementById('aiInput').value
-    .trim().toLowerCase();
+  const input=document.getElementById('aiInput').value.trim().toLowerCase();
 
   if (!input) {
     respond('Please enter a command.');
@@ -666,15 +746,24 @@ function askAI() {
   if (input.includes('hello') || input.includes('hi')) {
     respond('Hello. Miraculous Mainframe is online. How may I assist you?');
   }
+  else if (input.includes('battery')) {
+    if (deviceBattery) {
+      const level=Math.round(deviceBattery.level*100);
+      respond('Your device battery is at '+level+' percent. '+
+        (deviceBattery.charging?'Your device is charging.':'Your device is not charging.'));
+    } else {
+      respond('Real device battery information is unavailable in this browser.');
+    }
+  }
   else if (input.includes('status')) {
     respond('All virtual systems are operational. Security is active.');
   }
   else if (input.includes('scan')) {
     startScan();
-    respond('Identity scanner simulation initiated.');
+    respond('Scanner simulation initiated.');
   }
   else if (input.includes('kwami')) {
-    document.getElementById('kwamiOutput').textContent =
+    document.getElementById('kwamiOutput').textContent=
       'Available records: Tikki, Plagg, Trixx, and Wayzz.';
     respond('Kwami database loaded. Four records are available.');
   }
@@ -687,22 +776,24 @@ function askAI() {
     respond('Virtual transformation sequence initiated.');
   }
   else if (input.includes('time')) {
-    respond('The current time is ' + new Date().toLocaleTimeString());
+    respond('The current time is '+new Date().toLocaleTimeString());
   }
   else if (input.includes('help') || input.includes('commands')) {
-    respond('Available commands are hello, status, scan, Kwami, power, transform, and time.');
+    respond('Available commands are hello, status, scan, Kwami, power, transform, time, and battery status.');
   }
   else {
     respond('Command not recognized. Say help to hear the available commands.');
   }
 }
 
-let cpuValue = 32;
-setInterval(() => {
-  cpuValue = Math.floor(20 + Math.random() * 65);
-  document.getElementById('cpu').textContent = cpuValue + '%';
-  document.getElementById('cpuBar').style.width = cpuValue + '%';
-}, 2500);
+/* SIMULATED CPU MONITOR */
+let cpuValue=32;
+
+setInterval(()=>{
+  cpuValue=Math.floor(20+Math.random()*65);
+  document.getElementById('cpu').textContent=cpuValue+'%';
+  document.getElementById('cpuBar').style.width=cpuValue+'%';
+},2500);
 </script>
 
 </body>
