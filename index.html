@@ -1,381 +1,316 @@
 
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Miraculous Mainframe V3.0</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Miraculous Mainframe</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600;700;800&family=Rajdhani:wght@400;500;600;700&display=swap" rel="stylesheet">
 
 <style>
-@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600;700;900&family=Inter:wght@300;400;500;600&display=swap');
-
 :root {
- --cyan:#36eaff;
- --blue:#168dff;
- --dark:#030914;
- --panel:rgba(9,24,43,.78);
- --muted:#7794ae;
+  --blue: #00c8ff;
+  --cyan: #00fff0;
+  --bg: #030914;
+  --panel: rgba(5, 25, 45, .88);
+  --border: rgba(0, 200, 255, .28);
+  --text: #d8f7ff;
+  --muted: #6c9bad;
 }
 
-* {
- box-sizing:border-box;
- margin:0;
- padding:0;
-}
+* { box-sizing: border-box; }
 
 body {
- background:var(--dark);
- color:#e3f8ff;
- font-family:Inter,Arial,sans-serif;
- min-height:100vh;
- overflow-x:hidden;
+  margin: 0;
+  min-height: 100vh;
+  color: var(--text);
+  background:
+    radial-gradient(ellipse at 50% 0%, #103b5c 0%, transparent 50%),
+    linear-gradient(135deg, #020611, #06182b 60%, #020611);
+  font-family: 'Rajdhani', sans-serif;
+  overflow-x: hidden;
 }
 
-body:before {
- content:"";
- position:fixed;
- inset:0;
- z-index:-2;
- background:
- radial-gradient(ellipse at 50% 0%,#103c60 0%,transparent 50%),
- radial-gradient(ellipse at 90% 80%,#062e4b 0%,transparent 45%),
- #030914;
-}
-
-body:after {
- content:"";
- position:fixed;
- inset:0;
- z-index:-1;
- pointer-events:none;
- opacity:.13;
- background-image:
- linear-gradient(rgba(54,234,255,.12) 1px,transparent 1px),
- linear-gradient(90deg,rgba(54,234,255,.12) 1px,transparent 1px);
- background-size:45px 45px;
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  opacity: .18;
+  background-image:
+    linear-gradient(rgba(0,200,255,.12) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0,200,255,.12) 1px, transparent 1px);
+  background-size: 35px 35px;
 }
 
 header {
- height:78px;
- display:flex;
- justify-content:space-between;
- align-items:center;
- padding:0 28px;
- border-bottom:1px solid #1a607a;
- background:rgba(3,12,24,.85);
- backdrop-filter:blur(20px);
- position:sticky;
- top:0;
- z-index:10;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+  padding: 18px 25px;
+  border-bottom: 1px solid var(--border);
+  background: rgba(0, 8, 20, .8);
 }
 
 .logo {
- font-family:Orbitron;
- color:var(--cyan);
- letter-spacing:3px;
- font-size:18px;
- text-shadow:0 0 15px var(--cyan);
+  font-family: Orbitron, sans-serif;
+  font-size: 19px;
+  font-weight: 800;
+  letter-spacing: 3px;
+  color: var(--cyan);
+  text-shadow: 0 0 15px var(--blue);
 }
 
-.header-info {
- font-family:Orbitron;
- font-size:10px;
- color:#8cc9dc;
- text-align:right;
- line-height:2;
+.header-right {
+  text-align: right;
+  color: var(--muted);
+  font-size: 13px;
 }
 
-.online {
- color:#36ffae;
+#clock {
+  color: var(--cyan);
+  font-family: Orbitron, sans-serif;
 }
 
 .layout {
- display:grid;
- grid-template-columns:225px 1fr;
- min-height:calc(100vh - 78px);
+  display: grid;
+  grid-template-columns: 210px 1fr;
+  min-height: calc(100vh - 70px);
 }
 
-aside {
- border-right:1px solid #16425b;
- background:rgba(3,13,27,.8);
- padding:25px 15px;
+nav {
+  padding: 22px 12px;
+  border-right: 1px solid var(--border);
+  background: rgba(0, 10, 25, .7);
 }
 
 .nav-label {
- color:#63869d;
- font:10px Orbitron;
- letter-spacing:2px;
- margin:15px 10px;
+  padding: 10px;
+  color: var(--muted);
+  font-size: 11px;
+  letter-spacing: 2px;
 }
 
 nav button {
- display:block;
- width:100%;
- text-align:left;
- background:transparent;
- color:#a7c6d7;
- border:1px solid transparent;
- padding:14px;
- margin:5px 0;
- border-radius:5px;
- cursor:pointer;
- transition:.3s;
+  width: 100%;
+  margin: 5px 0;
+  padding: 13px;
+  border: 1px solid transparent;
+  border-radius: 7px;
+  color: #9bc8d8;
+  background: transparent;
+  font: 600 15px Rajdhani, sans-serif;
+  text-align: left;
+  cursor: pointer;
+  transition: .2s;
 }
 
-nav button:hover,nav button.active {
- color:var(--cyan);
- background:rgba(0,190,255,.09);
- border-color:#1689ae;
- box-shadow:inset 3px 0 var(--cyan),0 0 15px #003b55;
+nav button:hover,
+nav button.active {
+  color: var(--cyan);
+  border-color: var(--border);
+  background: rgba(0, 200, 255, .1);
+  box-shadow: inset 3px 0 var(--cyan), 0 0 15px rgba(0,200,255,.08);
 }
 
 main {
- padding:28px;
- min-width:0;
+  padding: 25px;
+  min-width: 0;
 }
 
-.page {
- display:none;
- animation:appear .4s ease;
-}
-
-.page.active {
- display:block;
-}
+.page { display: none; animation: appear .35s ease; }
+.page.active { display: block; }
 
 @keyframes appear {
- from {opacity:0;transform:translateY(8px)}
- to {opacity:1;transform:translateY(0)}
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
 }
 
-.page-title {
- font:600 20px Orbitron;
- color:var(--cyan);
- letter-spacing:2px;
- margin-bottom:8px;
+h1, h2, h3 {
+  font-family: Orbitron, sans-serif;
+  font-weight: 600;
+}
+
+h1 {
+  color: var(--cyan);
+  font-size: clamp(20px, 3vw, 29px);
+  letter-spacing: 2px;
 }
 
 .subtitle {
- color:var(--muted);
- font-size:12px;
- margin-bottom:25px;
+  color: var(--muted);
+  margin-top: -8px;
 }
 
 .grid {
- display:grid;
- grid-template-columns:repeat(auto-fit,minmax(190px,1fr));
- gap:15px;
- margin-bottom:18px;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+  gap: 15px;
+  margin-top: 22px;
 }
 
 .panel {
- position:relative;
- overflow:hidden;
- background:var(--panel);
- border:1px solid rgba(54,234,255,.22);
- border-radius:8px;
- padding:20px;
- backdrop-filter:blur(16px);
- box-shadow:0 10px 35px rgba(0,0,0,.3),
- inset 0 0 20px rgba(0,180,255,.025);
-}
-
-.panel:before {
- content:"";
- position:absolute;
- top:0;
- left:0;
- width:45px;
- height:2px;
- background:var(--cyan);
- box-shadow:0 0 12px var(--cyan);
+  padding: 20px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--panel);
+  box-shadow: 0 8px 30px rgba(0,0,0,.2);
+  backdrop-filter: blur(12px);
 }
 
 .panel h3 {
- font:500 12px Orbitron;
- color:#a9dff0;
- letter-spacing:1px;
- margin-bottom:15px;
+  margin-top: 0;
+  color: var(--cyan);
+  font-size: 14px;
+  letter-spacing: 1px;
 }
 
-.metric {
- font:700 27px Orbitron;
- color:var(--cyan);
- margin:10px 0;
- text-shadow:0 0 15px #0088bb;
+.big-number {
+  font-family: Orbitron, sans-serif;
+  color: var(--cyan);
+  font-size: 27px;
 }
 
-.small {
- color:#7698ae;
- font-size:11px;
+.status {
+  color: #42ffad;
+  font-weight: bold;
 }
 
-.indicator {
- display:inline-block;
- width:7px;
- height:7px;
- background:#39ffad;
- border-radius:50%;
- box-shadow:0 0 10px #39ffad;
- margin-right:7px;
+button.action {
+  padding: 11px 17px;
+  margin: 5px 3px 5px 0;
+  border: 1px solid var(--blue);
+  border-radius: 5px;
+  color: var(--cyan);
+  background: rgba(0, 200, 255, .09);
+  font: 600 14px Rajdhani, sans-serif;
+  cursor: pointer;
 }
 
-button {
- font-family:Orbitron;
- font-size:10px;
- letter-spacing:1px;
- background:linear-gradient(120deg,#07416a,#08233e);
- color:var(--cyan);
- border:1px solid #16799f;
- border-radius:4px;
- padding:13px 16px;
- cursor:pointer;
- transition:.25s;
+button.action:hover {
+  color: #00121c;
+  background: var(--cyan);
+  box-shadow: 0 0 18px var(--blue);
 }
 
-button:hover {
- background:#0875a0;
- color:white;
- box-shadow:0 0 20px #008fbd;
+input {
+  width: 100%;
+  padding: 13px;
+  margin: 8px 0;
+  border: 1px solid var(--border);
+  border-radius: 5px;
+  outline: none;
+  color: white;
+  background: #061627;
+  font: 15px Rajdhani, sans-serif;
 }
 
-input,select {
- width:100%;
- padding:13px;
- margin:10px 0;
- color:#dffaff;
- background:#030d19;
- border:1px solid #176181;
- border-radius:4px;
- outline:none;
+.output {
+  min-height: 75px;
+  margin-top: 12px;
+  padding: 13px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  color: #aeeeff;
+  background: rgba(0,0,0,.3);
+  white-space: pre-wrap;
 }
 
-input:focus,select:focus {
- border-color:var(--cyan);
- box-shadow:0 0 12px #006e91;
+.radar {
+  position: relative;
+  width: min(240px, 75vw);
+  aspect-ratio: 1;
+  margin: 15px auto;
+  border: 2px solid rgba(0,255,240,.5);
+  border-radius: 50%;
+  overflow: hidden;
+  background:
+    linear-gradient(90deg, transparent 49.5%, #00fff044 50%, transparent 50.5%),
+    linear-gradient(transparent 49.5%, #00fff044 50%, transparent 50.5%),
+    repeating-radial-gradient(circle, transparent 0 28px, #00fff044 29px 30px);
+  box-shadow: 0 0 25px #00c8ff33;
 }
 
-.terminal {
- background:#020912;
- border:1px solid #16506b;
- border-radius:5px;
- min-height:130px;
- padding:18px;
- color:#50f9cb;
- font:12px/1.9 monospace;
- white-space:pre-wrap;
- overflow-wrap:anywhere;
- margin-top:15px;
+.radar::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: conic-gradient(from 0deg, transparent 0 75%, #00fff055 100%);
+  animation: spin 4s linear infinite;
+  border-radius: 50%;
 }
 
-.progress {
- height:5px;
- background:#13283b;
- border-radius:10px;
- overflow:hidden;
- margin:13px 0;
+@keyframes spin { to { transform: rotate(360deg); } }
+
+.voice-circle {
+  width: 105px;
+  height: 105px;
+  display: grid;
+  place-items: center;
+  margin: 15px auto;
+  border: 2px solid var(--cyan);
+  border-radius: 50%;
+  color: var(--cyan);
+  font-size: 38px;
+  box-shadow: 0 0 25px #00c8ff55;
 }
 
-.progress span {
- display:block;
- height:100%;
- background:linear-gradient(90deg,#0786ff,var(--cyan));
- box-shadow:0 0 10px var(--cyan);
- transition:width .5s;
+.voice-circle.listening {
+  animation: pulse 1.2s infinite;
 }
 
-.scanner {
- width:230px;
- height:230px;
- margin:25px auto;
- border:1px solid #168eac;
- border-radius:50%;
- position:relative;
- display:grid;
- place-items:center;
- box-shadow:0 0 35px #00618b,inset 0 0 30px #00415f;
+@keyframes pulse {
+  50% { box-shadow: 0 0 45px var(--cyan); transform: scale(1.06); }
 }
 
-.scanner:before,.scanner:after {
- content:"";
- position:absolute;
- border:1px solid rgba(54,234,255,.3);
- border-radius:50%;
+.meter {
+  height: 9px;
+  margin-top: 12px;
+  border-radius: 10px;
+  overflow: hidden;
+  background: #102b40;
 }
 
-.scanner:before {
- inset:15px;
-}
-
-.scanner:after {
- inset:35px;
-}
-
-.scan-line {
- position:absolute;
- inset:0;
- border-radius:50%;
- background:conic-gradient(from 0deg,transparent 0deg,transparent 280deg,rgba(54,234,255,.35) 360deg);
- animation:rotate 4s linear infinite;
-}
-
-@keyframes rotate {
- to {transform:rotate(360deg)}
-}
-
-.scanner-center {
- z-index:1;
- font:12px Orbitron;
- color:var(--cyan);
- text-align:center;
-}
-
-.energy {
- height:120px;
- width:100%;
- display:flex;
- align-items:center;
- justify-content:center;
- gap:8px;
-}
-
-.energy i {
- width:8px;
- border-radius:5px;
- background:var(--cyan);
- box-shadow:0 0 15px var(--cyan);
- animation:wave .8s infinite alternate;
-}
-
-.energy i:nth-child(2n) {animation-delay:.3s}
-.energy i:nth-child(3n) {animation-delay:.5s}
-
-@keyframes wave {
- from {height:15px;opacity:.3}
- to {height:95px;opacity:1}
+.meter span {
+  display: block;
+  height: 100%;
+  width: 78%;
+  border-radius: inherit;
+  background: linear-gradient(90deg, #0077ff, var(--cyan));
+  box-shadow: 0 0 12px var(--cyan);
 }
 
 footer {
- text-align:center;
- padding:25px;
- color:#587a91;
- font:9px Orbitron;
- letter-spacing:2px;
+  padding: 18px;
+  color: #52798c;
+  text-align: center;
+  font-size: 12px;
+  border-top: 1px solid var(--border);
 }
 
-@media(max-width:700px) {
- header {padding:15px;height:auto}
- .logo {font-size:12px;letter-spacing:1px}
- .header-info {font-size:8px}
- .layout {grid-template-columns:1fr}
- aside {border-right:0;border-bottom:1px solid #16425b;padding:10px}
- nav {display:grid;grid-template-columns:repeat(2,1fr);gap:4px}
- nav button {font-size:9px;padding:12px 5px;text-align:center}
- .nav-label {display:none}
- main {padding:15px}
- .page-title {font-size:16px}
- .scanner {width:190px;height:190px}
+@media(max-width: 700px) {
+  .layout { grid-template-columns: 1fr; }
+  nav {
+    display: flex;
+    gap: 5px;
+    overflow-x: auto;
+    padding: 8px;
+    border-right: 0;
+    border-bottom: 1px solid var(--border);
+  }
+  .nav-label { display: none; }
+  nav button {
+    min-width: max-content;
+    width: auto;
+    padding: 10px;
+    font-size: 13px;
+  }
+  main { padding: 17px; }
+  header { padding: 15px; }
+  .logo { font-size: 14px; }
 }
 </style>
 </head>
@@ -383,315 +318,392 @@ footer {
 <body>
 
 <header>
- <div class="logo">MIRACULOUS // CORE</div>
- <div class="header-info">
-  <span class="online">● SYSTEM ONLINE</span><br>
-  <span id="clock">00:00:00</span> | VERSION 3.0
- </div>
+  <div class="logo">MIRACULOUS // MAINFRAME</div>
+  <div class="header-right">
+    <div id="clock">00:00:00</div>
+    <div>SECURE CONNECTION <span class="status">● ONLINE</span></div>
+  </div>
 </header>
 
 <div class="layout">
 
-<aside>
- <div class="nav-label">MAIN INTERFACE</div>
- <nav>
-  <button class="active" onclick="openPage('home',this)">▣ DASHBOARD</button>
-  <button onclick="openPage('scanner',this)">◉ SCANNER</button>
-  <button onclick="openPage('kwami',this)">✧ KWAMI DATABASE</button>
-  <button onclick="openPage('powers',this)">⚡ POWER LAB</button>
-  <button onclick="openPage('transform',this)">◈ TRANSFORMATION</button>
-  <button onclick="openPage('ai',this)">⌘ AI ASSISTANT</button>
-  <button onclick="openPage('monitor',this)">◫ SYSTEM MONITOR</button>
- </nav>
-</aside>
+<nav>
+  <div class="nav-label">MAIN SYSTEM</div>
+  <button class="active" onclick="openPage('dashboard',this)">⌂ Dashboard</button>
+  <button onclick="openPage('scanner',this)">◎ Scanner</button>
+  <button onclick="openPage('kwami',this)">◇ Kwami Database</button>
+  <button onclick="openPage('powers',this)">✧ Power Simulator</button>
+  <button onclick="openPage('transform',this)">◈ Transformation</button>
+  <button onclick="openPage('assistant',this)">◉ AI Assistant</button>
+  <button onclick="openPage('monitor',this)">▤ System Monitor</button>
+</nav>
 
 <main>
 
-<!-- DASHBOARD -->
-<section id="home" class="page active">
- <h2 class="page-title">COMMAND CENTER</h2>
- <p class="subtitle">Centralized Miraculous research and simulation interface.</p>
+<section id="dashboard" class="page active">
+  <h1>COMMAND CENTER</h1>
+  <p class="subtitle">Welcome to the Miraculous Mainframe.</p>
 
- <div class="grid">
-  <div class="panel">
-   <h3>MAINFRAME STATUS</h3>
-   <div class="metric">ONLINE</div>
-   <p class="small"><span class="indicator"></span>All modules operational</p>
+  <div class="grid">
+    <div class="panel">
+      <h3>SYSTEM STATUS</h3>
+      <div class="big-number">ONLINE</div>
+      <p class="status">● All systems operational</p>
+    </div>
+    <div class="panel">
+      <h3>ENERGY LEVEL</h3>
+      <div class="big-number">87%</div>
+      <div class="meter"><span></span></div>
+    </div>
+    <div class="panel">
+      <h3>SECURITY</h3>
+      <div class="big-number">ACTIVE</div>
+      <p>Simulation protection enabled</p>
+    </div>
   </div>
 
-  <div class="panel">
-   <h3>DATABASE</h3>
-   <div class="metric">ACTIVE</div>
-   <p class="small">Local research database</p>
+  <div class="panel" style="margin-top:18px">
+    <h3>MAINFRAME MESSAGE</h3>
+    <p id="welcome">System initialized. Awaiting command.</p>
   </div>
-
-  <div class="panel">
-   <h3>ENERGY CORE</h3>
-   <div class="metric" id="energyValue">100%</div>
-   <div class="progress"><span style="width:100%"></span></div>
-   <p class="small">Simulated energy level</p>
-  </div>
-
-  <div class="panel">
-   <h3>AI PROCESSOR</h3>
-   <div class="metric">READY</div>
-   <p class="small">Command interface initialized</p>
-  </div>
- </div>
-
- <div class="panel">
-  <h3>MAINFRAME ACTIVITY</h3>
-  <div class="terminal" id="activity">
-[08:00:00] Mainframe initialized.
-[08:00:01] Database connected.
-[08:00:02] Scanner ready.
-[08:00:03] AI assistant ready.
-[08:00:04] Awaiting operator input.
-  </div>
- </div>
 </section>
 
-<!-- SCANNER -->
 <section id="scanner" class="page">
- <h2 class="page-title">HOLOGRAPHIC SCANNER</h2>
- <p class="subtitle">Virtual object identification and analysis.</p>
+  <h1>IDENTITY SCANNER</h1>
+  <p class="subtitle">Virtual scanning and detection interface.</p>
 
- <div class="panel">
-  <div class="scanner">
-   <div class="scan-line"></div>
-   <div class="scanner-center">HOLOGRAM<br>SCANNER</div>
+  <div class="panel" style="text-align:center">
+    <div class="radar"></div>
+    <h3 id="scanStatus">SCANNER STANDBY</h3>
+    <button class="action" onclick="startScan()">START SCAN</button>
+    <button class="action" onclick="resetScan()">RESET</button>
+    <div class="output" id="scanOutput">Waiting for scan command...</div>
   </div>
-
-  <select id="scanObject">
-   <option>Ladybug Miraculous</option>
-   <option>Black Cat Miraculous</option>
-   <option>Butterfly Miraculous</option>
-   <option>Peacock Miraculous</option>
-   <option>Fox Miraculous</option>
-   <option>Turtle Miraculous</option>
-   <option>Bee Miraculous</option>
-   <option>Dragon Miraculous</option>
-  </select>
-
-  <button onclick="scanObject()">INITIALIZE SCAN</button>
-  <div class="terminal" id="scanOutput">Scanner standing by...</div>
- </div>
 </section>
 
-<!-- KWAMI -->
 <section id="kwami" class="page">
- <h2 class="page-title">KWAMI ARCHIVE</h2>
- <p class="subtitle">Access the fictional Kwami research database.</p>
+  <h1>KWAMI DATABASE</h1>
+  <p class="subtitle">Fictional character information database.</p>
 
- <div class="grid">
-  <div class="panel"><h3>TIKKI</h3><p>Concept: Creation</p><button onclick="kwami('Tikki','Creation','Ladybug')">ACCESS</button></div>
-  <div class="panel"><h3>PLAGG</h3><p>Concept: Destruction</p><button onclick="kwami('Plagg','Destruction','Black Cat')">ACCESS</button></div>
-  <div class="panel"><h3>NOOROO</h3><p>Concept: Transmission</p><button onclick="kwami('Nooroo','Transmission','Butterfly')">ACCESS</button></div>
-  <div class="panel"><h3>DUUSU</h3><p>Concept: Emotion</p><button onclick="kwami('Duusu','Emotion','Peacock')">ACCESS</button></div>
-  <div class="panel"><h3>TRIXX</h3><p>Concept: Illusion</p><button onclick="kwami('Trixx','Illusion','Fox')">ACCESS</button></div>
-  <div class="panel"><h3>WAYZZ</h3><p>Concept: Protection</p><button onclick="kwami('Wayzz','Protection','Turtle')">ACCESS</button></div>
- </div>
-
- <div class="terminal" id="kwamiOutput">Select an archive entry.</div>
+  <div class="grid">
+    <div class="panel">
+      <h3>TIKKI</h3>
+      <div class="big-number">LADYBUG</div>
+      <p>Miraculous of Creation</p>
+      <button class="action" onclick="showKwami('Tikki','Creation')">VIEW DATA</button>
+    </div>
+    <div class="panel">
+      <h3>PLAGG</h3>
+      <div class="big-number">CAT</div>
+      <p>Miraculous of Destruction</p>
+      <button class="action" onclick="showKwami('Plagg','Destruction')">VIEW DATA</button>
+    </div>
+    <div class="panel">
+      <h3>TRIX</h3>
+      <div class="big-number">FOX</div>
+      <p>Miraculous of Illusion</p>
+      <button class="action" onclick="showKwami('Trixx','Illusion')">VIEW DATA</button>
+    </div>
+    <div class="panel">
+      <h3>WAYZZ</h3>
+      <div class="big-number">TURTLE</div>
+      <p>Miraculous of Protection</p>
+      <button class="action" onclick="showKwami('Wayzz','Protection')">VIEW DATA</button>
+    </div>
+  </div>
+  <div class="output" id="kwamiOutput">Select a database entry to view details.</div>
 </section>
 
-<!-- POWER LAB -->
 <section id="powers" class="page">
- <h2 class="page-title">POWER SIMULATION LAB</h2>
- <p class="subtitle">Virtual demonstrations of fictional Miraculous abilities.</p>
+  <h1>POWER SIMULATOR</h1>
+  <p class="subtitle">Simulated Miraculous abilities. No real powers are activated.</p>
 
- <div class="grid">
-  <div class="panel"><h3>LUCKY CHARM</h3><p>Creation ability</p><button onclick="power('Lucky Charm')">SIMULATE</button></div>
-  <div class="panel"><h3>CATACLYSM</h3><p>Destruction ability</p><button onclick="power('Cataclysm')">SIMULATE</button></div>
-  <div class="panel"><h3>MIRAGE</h3><p>Illusion ability</p><button onclick="power('Mirage')">SIMULATE</button></div>
-  <div class="panel"><h3>SHELL-TER</h3><p>Protection ability</p><button onclick="power('Shell-ter')">SIMULATE</button></div>
-  <div class="panel"><h3>SECOND CHANCE</h3><p>Time-loop ability</p><button onclick="power('Second Chance')">SIMULATE</button></div>
-  <div class="panel"><h3>VOYAGE</h3><p>Portal ability</p><button onclick="power('Voyage')">SIMULATE</button></div>
- </div>
-
- <div class="panel">
-  <h3>ENERGY VISUALIZER</h3>
-  <div class="energy">
-   <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+  <div class="grid">
+    <div class="panel">
+      <h3>LUCKY CHARM</h3>
+      <p>Creation ability simulation.</p>
+      <button class="action" onclick="simulatePower('Lucky Charm')">ACTIVATE</button>
+    </div>
+    <div class="panel">
+      <h3>CATACLYSM</h3>
+      <p>Destruction ability simulation.</p>
+      <button class="action" onclick="simulatePower('Cataclysm')">ACTIVATE</button>
+    </div>
+    <div class="panel">
+      <h3>MIRAGE</h3>
+      <p>Illusion ability simulation.</p>
+      <button class="action" onclick="simulatePower('Mirage')">ACTIVATE</button>
+    </div>
+    <div class="panel">
+      <h3>SHELL-TER</h3>
+      <p>Protection ability simulation.</p>
+      <button class="action" onclick="simulatePower('Shell-ter')">ACTIVATE</button>
+    </div>
   </div>
-  <div class="terminal" id="powerOutput">Simulation core ready.</div>
- </div>
+  <div class="output" id="powerOutput">Power simulator ready.</div>
 </section>
 
-<!-- TRANSFORMATION -->
 <section id="transform" class="page">
- <h2 class="page-title">TRANSFORMATION CHAMBER</h2>
- <p class="subtitle">Virtual hero identity and transformation simulation.</p>
+  <h1>TRANSFORMATION CHAMBER</h1>
+  <p class="subtitle">Virtual transformation sequence.</p>
 
- <div class="panel">
-  <h3>HERO REGISTRATION</h3>
-  <input id="heroName" placeholder="Enter hero identity">
-  <select id="heroPower">
-   <option>Creation</option>
-   <option>Destruction</option>
-   <option>Illusion</option>
-   <option>Protection</option>
-   <option>Emotion</option>
-  </select>
-  <button onclick="transform()">BEGIN TRANSFORMATION</button>
-  <button onclick="detransform()">DETRANSFORM</button>
-  <div class="terminal" id="transformOutput">Awaiting operator registration...</div>
- </div>
+  <div class="panel" style="text-align:center">
+    <div class="big-number" id="transformText">STANDBY</div>
+    <p id="transformDescription">Select a virtual transformation.</p>
+    <button class="action" onclick="transform()">INITIATE TRANSFORMATION</button>
+    <button class="action" onclick="deTransform()">DETRANSFORM</button>
+  </div>
 </section>
 
-<!-- AI -->
-<section id="ai" class="page">
- <h2 class="page-title">ARTIFICIAL INTELLIGENCE</h2>
- <p class="subtitle">Mainframe command recognition interface.</p>
+<section id="assistant" class="page">
+  <h1>AI VOICE ASSISTANT</h1>
+  <p class="subtitle">Speak or type a command to the virtual assistant.</p>
 
- <div class="panel">
-  <h3>AI COMMAND TERMINAL</h3>
-  <input id="aiInput" placeholder="Enter command...">
-  <button onclick="askAI()">EXECUTE</button>
-  <div class="terminal" id="aiOutput">MAINFRAME AI INITIALIZED.
-Type HELP to view available commands.</div>
- </div>
+  <div class="panel" style="text-align:center">
+    <div class="voice-circle" id="voiceCircle">◉</div>
+    <h3 id="voiceStatus">VOICE SYSTEM READY</h3>
+
+    <button class="action" onclick="startListening()">🎙 START LISTENING</button>
+    <button class="action" onclick="stopListening()">■ STOP</button>
+
+    <input id="aiInput" placeholder="Type a command here..." onkeydown="if(event.key==='Enter') askAI()">
+    <button class="action" onclick="askAI()">EXECUTE COMMAND</button>
+    <button class="action" onclick="toggleSpeech()" id="speechButton">VOICE RESPONSE: ON</button>
+
+    <div class="output" id="aiOutput">Assistant initialized. Awaiting your command.</div>
+  </div>
+
+  <div class="panel" style="margin-top:15px">
+    <h3>AVAILABLE COMMANDS</h3>
+    <p>• Hello</p>
+    <p>• System status</p>
+    <p>• Start scan</p>
+    <p>• Show Kwami</p>
+    <p>• Activate power</p>
+    <p>• Transform</p>
+    <p>• What time is it?</p>
+  </div>
 </section>
 
-<!-- MONITOR -->
 <section id="monitor" class="page">
- <h2 class="page-title">SYSTEM MONITOR</h2>
- <p class="subtitle">Virtual hardware and module monitoring.</p>
+  <h1>SYSTEM MONITOR</h1>
+  <p class="subtitle">Live simulated system information.</p>
 
- <div class="grid">
-  <div class="panel">
-   <h3>PROCESSOR</h3>
-   <div class="metric">ACTIVE</div>
-   <div class="progress"><span style="width:75%"></span></div>
-   <p class="small">Simulated processor load: 75%</p>
+  <div class="grid">
+    <div class="panel">
+      <h3>CPU USAGE</h3>
+      <div class="big-number" id="cpu">32%</div>
+      <div class="meter"><span id="cpuBar" style="width:32%"></span></div>
+    </div>
+    <div class="panel">
+      <h3>MEMORY</h3>
+      <div class="big-number">4.2 GB</div>
+      <p>Virtual memory allocation</p>
+    </div>
+    <div class="panel">
+      <h3>NETWORK</h3>
+      <div class="big-number">SECURE</div>
+      <p class="status">● Connection simulated</p>
+    </div>
   </div>
-  <div class="panel">
-   <h3>DATABASE</h3>
-   <div class="metric">100%</div>
-   <div class="progress"><span style="width:100%"></span></div>
-   <p class="small">Local database availability</p>
-  </div>
-  <div class="panel">
-   <h3>SECURITY</h3>
-   <div class="metric">ACTIVE</div>
-   <p class="small">Interface security simulation</p>
-  </div>
- </div>
- <div class="terminal" id="monitorOutput">SYSTEM CHECK COMPLETE.
-All virtual modules are operational.</div>
 </section>
 
 </main>
 </div>
 
 <footer>
-MIRACULOUS MAINFRAME V3.0 // FICTIONAL RESEARCH INTERFACE
+  MIRACULOUS MAINFRAME V3.1 // FICTIONAL INTERFACE SIMULATION
 </footer>
 
 <script>
-function openPage(id,btn) {
- document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
- document.querySelectorAll('nav button').forEach(b=>b.classList.remove('active'));
- document.getElementById(id).classList.add('active');
- btn.classList.add('active');
+function openPage(id, btn) {
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+
+  document.querySelectorAll('nav button').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
 }
 
-function clock() {
- document.getElementById('clock').textContent =
- new Date().toLocaleTimeString();
+function updateClock() {
+  document.getElementById('clock').textContent =
+    new Date().toLocaleTimeString();
 }
-setInterval(clock,1000);
-clock();
+setInterval(updateClock, 1000);
+updateClock();
 
-function scanObject() {
- let object=document.getElementById('scanObject').value;
- let output=document.getElementById('scanOutput');
- output.textContent=
- "INITIALIZING HOLOGRAPHIC SCAN...\n\n"+
- "Target: "+object+"\n"+
- "Optical analysis: COMPLETE\n"+
- "Database matching: SUCCESS\n"+
- "Energy signature: SIMULATED\n"+
- "Object identification: CONFIRMED\n\n"+
- "SCAN COMPLETE.";
+function startScan() {
+  document.getElementById('scanStatus').textContent = 'SCANNING...';
+  document.getElementById('scanOutput').textContent = 'Analyzing virtual scan...';
+
+  setTimeout(() => {
+    document.getElementById('scanStatus').textContent = 'SCAN COMPLETE';
+    document.getElementById('scanOutput').textContent =
+      'Virtual scan complete.\nNo real-world identity or objects were scanned.';
+  }, 1800);
 }
 
-function kwami(name,concept,object) {
- document.getElementById('kwamiOutput').textContent=
- "KWAMI ARCHIVE ACCESS GRANTED\n\n"+
- "Identity: "+name+"\n"+
- "Concept: "+concept+"\n"+
- "Associated Miraculous: "+object+"\n"+
- "Archive status: VERIFIED";
+function resetScan() {
+  document.getElementById('scanStatus').textContent = 'SCANNER STANDBY';
+  document.getElementById('scanOutput').textContent = 'Waiting for scan command...';
 }
 
-function power(name) {
- document.getElementById('powerOutput').textContent=
- "POWER SIMULATION INITIALIZED\n\n"+
- "Ability: "+name+"\n"+
- "Synchronization: 100%\n"+
- "Simulation core: ACTIVE\n"+
- "Virtual demonstration: COMPLETE\n\n"+
- "This is a fictional ability simulation.";
+function showKwami(name, power) {
+  document.getElementById('kwamiOutput').textContent =
+    'DATABASE ENTRY: ' + name +
+    '\nMiraculous ability: ' + power +
+    '\nStatus: Fictional database record loaded.';
+}
+
+function simulatePower(power) {
+  document.getElementById('powerOutput').textContent =
+    'SIMULATION: ' + power.toUpperCase() +
+    '\nVirtual ability sequence activated.\nSimulation complete.';
 }
 
 function transform() {
- let name=document.getElementById('heroName').value.trim();
- let ability=document.getElementById('heroPower').value;
- let output=document.getElementById('transformOutput');
+  document.getElementById('transformText').textContent = 'TRANSFORMING...';
+  document.getElementById('transformDescription').textContent =
+    'Virtual transformation sequence initiated.';
 
- if(!name) {
-  output.textContent="ERROR: HERO IDENTITY REQUIRED.";
-  return;
- }
-
- output.textContent=
- "TRANSFORMATION INITIALIZING...\n\n"+
- "Identity: "+name+"\n"+
- "Ability: "+ability+"\n"+
- "Energy synchronization: COMPLETE\n"+
- "Virtual transformation: SUCCESS\n\n"+
- name.toUpperCase()+" IS READY!";
+  setTimeout(() => {
+    document.getElementById('transformText').textContent = 'TRANSFORMATION COMPLETE';
+    document.getElementById('transformDescription').textContent =
+      'Virtual character transformation complete.';
+  }, 2200);
 }
 
-function detransform() {
- document.getElementById('transformOutput').textContent=
- "DETRANSFORMATION COMPLETE.\n"+
- "Virtual transformation terminated.\n"+
- "Chamber standing by.";
+function deTransform() {
+  document.getElementById('transformText').textContent = 'STANDBY';
+  document.getElementById('transformDescription').textContent =
+    'Virtual transformation ended.';
+}
+
+let speechEnabled = true;
+let recognition = null;
+
+const SpeechRecognition =
+  window.SpeechRecognition || window.webkitSpeechRecognition;
+
+if (SpeechRecognition) {
+  recognition = new SpeechRecognition();
+  recognition.lang = 'en-US';
+  recognition.continuous = false;
+  recognition.interimResults = false;
+
+  recognition.onstart = () => {
+    document.getElementById('voiceStatus').textContent = 'LISTENING...';
+    document.getElementById('voiceCircle').classList.add('listening');
+  };
+
+  recognition.onresult = event => {
+    const transcript = event.results[0][0].transcript;
+    document.getElementById('aiInput').value = transcript;
+    askAI();
+  };
+
+  recognition.onerror = event => {
+    document.getElementById('voiceStatus').textContent =
+      'VOICE ERROR: ' + event.error;
+    document.getElementById('voiceCircle').classList.remove('listening');
+  };
+
+  recognition.onend = () => {
+    document.getElementById('voiceCircle').classList.remove('listening');
+    document.getElementById('voiceStatus').textContent = 'VOICE SYSTEM READY';
+  };
+}
+
+function startListening() {
+  if (!recognition) {
+    respond('Speech recognition is not supported in this browser. Try a supported browser or type your command.');
+    return;
+  }
+
+  try {
+    recognition.start();
+  } catch (error) {
+    respond('Voice recognition is already active. Please wait.');
+  }
+}
+
+function stopListening() {
+  if (recognition) recognition.stop();
+  document.getElementById('voiceCircle').classList.remove('listening');
+  document.getElementById('voiceStatus').textContent = 'VOICE SYSTEM READY';
+}
+
+function toggleSpeech() {
+  speechEnabled = !speechEnabled;
+  document.getElementById('speechButton').textContent =
+    'VOICE RESPONSE: ' + (speechEnabled ? 'ON' : 'OFF');
+
+  if (!speechEnabled && window.speechSynthesis) {
+    speechSynthesis.cancel();
+  }
+}
+
+function respond(message) {
+  document.getElementById('aiOutput').textContent = message;
+
+  if (speechEnabled && 'speechSynthesis' in window) {
+    speechSynthesis.cancel();
+    const utterance = new SpeechSynthesisUtterance(message);
+    utterance.rate = 1;
+    utterance.pitch = 0.9;
+    speechSynthesis.speak(utterance);
+  }
 }
 
 function askAI() {
- let cmd=document.getElementById('aiInput').value.toLowerCase().trim();
- let output="COMMAND NOT RECOGNIZED.\nType HELP.";
+  const input = document.getElementById('aiInput').value
+    .trim().toLowerCase();
 
- if(cmd==="help") {
-  output="AVAILABLE COMMANDS:\n\nHELP\nSTATUS\nSCAN\nKWAMI\nPOWERS\nTIME\n";
- }
- else if(cmd==="status") {
-  output="MAINFRAME: ONLINE\nDATABASE: CONNECTED\nSCANNER: READY\nAI: ACTIVE";
- }
- else if(cmd==="scan") {
-  openPage('scanner',document.querySelectorAll('nav button')[1]);
-  output="SCANNER MODULE OPENED.";
- }
- else if(cmd==="kwami") {
-  openPage('kwami',document.querySelectorAll('nav button')[2]);
-  output="KWAMI DATABASE OPENED.";
- }
- else if(cmd==="powers") {
-  openPage('powers',document.querySelectorAll('nav button')[3]);
-  output="POWER SIMULATION LAB OPENED.";
- }
- else if(cmd==="time") {
-  output="CURRENT TIME: "+new Date().toLocaleString();
- }
+  if (!input) {
+    respond('Please enter a command.');
+    return;
+  }
 
- document.getElementById('aiOutput').textContent=
- "MAINFRAME AI RESPONSE:\n\n"+output;
+  if (input.includes('hello') || input.includes('hi')) {
+    respond('Hello. Miraculous Mainframe is online. How may I assist you?');
+  }
+  else if (input.includes('status')) {
+    respond('All virtual systems are operational. Security is active.');
+  }
+  else if (input.includes('scan')) {
+    startScan();
+    respond('Identity scanner simulation initiated.');
+  }
+  else if (input.includes('kwami')) {
+    document.getElementById('kwamiOutput').textContent =
+      'Available records: Tikki, Plagg, Trixx, and Wayzz.';
+    respond('Kwami database loaded. Four records are available.');
+  }
+  else if (input.includes('power')) {
+    simulatePower('Lucky Charm');
+    respond('Power simulator activated. This is a virtual simulation.');
+  }
+  else if (input.includes('transform')) {
+    transform();
+    respond('Virtual transformation sequence initiated.');
+  }
+  else if (input.includes('time')) {
+    respond('The current time is ' + new Date().toLocaleTimeString());
+  }
+  else if (input.includes('help') || input.includes('commands')) {
+    respond('Available commands are hello, status, scan, Kwami, power, transform, and time.');
+  }
+  else {
+    respond('Command not recognized. Say help to hear the available commands.');
+  }
 }
+
+let cpuValue = 32;
+setInterval(() => {
+  cpuValue = Math.floor(20 + Math.random() * 65);
+  document.getElementById('cpu').textContent = cpuValue + '%';
+  document.getElementById('cpuBar').style.width = cpuValue + '%';
+}, 2500);
 </script>
 
 </body>
 </html>
-
