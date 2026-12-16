@@ -5,796 +5,430 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Miraculous Mainframe</title>
-
 <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600;700;800&family=Rajdhani:wght@400;500;600;700&display=swap" rel="stylesheet">
 
 <style>
 :root {
-  --blue: #00c8ff;
-  --cyan: #00fff0;
-  --bg: #030914;
-  --panel: rgba(5,25,45,.88);
-  --border: rgba(0,200,255,.28);
-  --text: #d8f7ff;
-  --muted: #6c9bad;
+  --blue:#00c8ff;
+  --cyan:#00fff0;
+  --panel:rgba(5,25,45,.88);
+  --border:rgba(0,200,255,.28);
+  --text:#d8f7ff;
+  --muted:#6c9bad;
 }
-
-* { box-sizing: border-box; }
-
+*{box-sizing:border-box}
 body {
-  margin: 0;
-  min-height: 100vh;
-  color: var(--text);
-  background:
-    radial-gradient(ellipse at 50% 0%, #103b5c 0%, transparent 50%),
-    linear-gradient(135deg,#020611,#06182b 60%,#020611);
-  font-family: Rajdhani,sans-serif;
-  overflow-x: hidden;
+  margin:0;min-height:100vh;color:var(--text);
+  background:radial-gradient(ellipse at 50% 0%,#103b5c 0%,transparent 50%),linear-gradient(135deg,#020611,#06182b 60%,#020611);
+  font-family:Rajdhani,sans-serif;overflow-x:hidden;
 }
-
 body::before {
-  content: "";
-  position: fixed;
-  inset: 0;
-  pointer-events: none;
-  opacity: .18;
-  background-image:
-    linear-gradient(rgba(0,200,255,.12) 1px,transparent 1px),
-    linear-gradient(90deg,rgba(0,200,255,.12) 1px,transparent 1px);
-  background-size: 35px 35px;
+  content:"";position:fixed;inset:0;pointer-events:none;opacity:.18;
+  background-image:linear-gradient(rgba(0,200,255,.12) 1px,transparent 1px),linear-gradient(90deg,rgba(0,200,255,.12) 1px,transparent 1px);
+  background-size:35px 35px;
 }
-
 header {
-  position: relative;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 15px;
-  padding: 16px 22px;
-  border-bottom: 1px solid var(--border);
-  background: rgba(0,8,20,.85);
+  display:flex;align-items:center;justify-content:space-between;gap:15px;
+  padding:16px 22px;border-bottom:1px solid var(--border);background:rgba(0,8,20,.85);
 }
-
-.logo {
-  font-family: Orbitron,sans-serif;
-  font-size: 18px;
-  font-weight: 800;
-  letter-spacing: 2px;
-  color: var(--cyan);
-  text-shadow: 0 0 15px var(--blue);
-}
-
-.header-right {
-  text-align: right;
-  color: var(--muted);
-  font-size: 12px;
-}
-
-#clock,#batteryInfo {
-  color: var(--cyan);
-  font-family: Orbitron,sans-serif;
-}
-
-#batteryInfo { font-size: 12px; }
-
-#batteryStatus { font-size: 11px; }
-
-.layout {
-  display: grid;
-  grid-template-columns: 210px 1fr;
-  min-height: calc(100vh - 70px);
-}
-
-nav {
-  padding: 22px 12px;
-  border-right: 1px solid var(--border);
-  background: rgba(0,10,25,.7);
-}
-
-.nav-label {
-  padding: 10px;
-  color: var(--muted);
-  font-size: 11px;
-  letter-spacing: 2px;
-}
-
+.logo {font-family:Orbitron,sans-serif;font-size:18px;font-weight:800;letter-spacing:2px;color:var(--cyan);text-shadow:0 0 15px var(--blue)}
+.header-right{text-align:right;color:var(--muted);font-size:12px}
+#clock,#batteryInfo{color:var(--cyan);font-family:Orbitron,sans-serif}
+.layout{display:grid;grid-template-columns:210px 1fr;min-height:calc(100vh - 70px)}
+nav{padding:22px 12px;border-right:1px solid var(--border);background:rgba(0,10,25,.7)}
+.nav-label{padding:10px;color:var(--muted);font-size:11px;letter-spacing:2px}
 nav button {
-  width: 100%;
-  margin: 5px 0;
-  padding: 13px;
-  border: 1px solid transparent;
-  border-radius: 7px;
-  color: #9bc8d8;
-  background: transparent;
-  font: 600 15px Rajdhani,sans-serif;
-  text-align: left;
-  cursor: pointer;
-  transition: .2s;
+  width:100%;margin:5px 0;padding:13px;border:1px solid transparent;border-radius:7px;
+  color:#9bc8d8;background:transparent;font:600 15px Rajdhani,sans-serif;text-align:left;cursor:pointer;
 }
-
-nav button:hover,nav button.active {
-  color: var(--cyan);
-  border-color: var(--border);
-  background: rgba(0,200,255,.1);
-  box-shadow: inset 3px 0 var(--cyan);
-}
-
-main {
-  padding: 25px;
-  min-width: 0;
-}
-
-.page { display: none; animation: appear .35s ease; }
-.page.active { display: block; }
-
-@keyframes appear {
-  from { opacity: 0; transform: translateY(8px); }
-  to { opacity: 1; transform: translateY(0); }
-}
-
-h1,h2,h3 {
-  font-family: Orbitron,sans-serif;
-  font-weight: 600;
-}
-
-h1 {
-  color: var(--cyan);
-  font-size: clamp(20px,3vw,29px);
-  letter-spacing: 2px;
-}
-
-.subtitle { color: var(--muted); margin-top: -8px; }
-
-.grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit,minmax(190px,1fr));
-  gap: 15px;
-  margin-top: 22px;
-}
-
-.panel {
-  padding: 20px;
-  border: 1px solid var(--border);
-  border-radius: 10px;
-  background: var(--panel);
-  box-shadow: 0 8px 30px rgba(0,0,0,.2);
-  backdrop-filter: blur(12px);
-}
-
-.panel h3 {
-  margin-top: 0;
-  color: var(--cyan);
-  font-size: 14px;
-  letter-spacing: 1px;
-}
-
-.big-number {
-  font-family: Orbitron,sans-serif;
-  color: var(--cyan);
-  font-size: 27px;
-}
-
-.status { color: #42ffad; font-weight: bold; }
-
+nav button:hover,nav button.active{color:var(--cyan);border-color:var(--border);background:rgba(0,200,255,.1);box-shadow:inset 3px 0 var(--cyan)}
+main{padding:25px;min-width:0}
+.page{display:none;animation:appear .35s ease}
+.page.active{display:block}
+@keyframes appear{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+h1,h2,h3{font-family:Orbitron,sans-serif;font-weight:600}
+h1{color:var(--cyan);font-size:clamp(20px,3vw,29px);letter-spacing:2px}
+.subtitle{color:var(--muted);margin-top:-8px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:15px;margin-top:22px}
+.panel{padding:20px;border:1px solid var(--border);border-radius:10px;background:var(--panel);box-shadow:0 8px 30px rgba(0,0,0,.2);backdrop-filter:blur(12px)}
+.panel h3{margin-top:0;color:var(--cyan);font-size:14px;letter-spacing:1px}
+.big-number{font-family:Orbitron,sans-serif;color:var(--cyan);font-size:27px}
+.status{color:#42ffad;font-weight:bold}
 .action {
-  padding: 11px 17px;
-  margin: 5px 3px 5px 0;
-  border: 1px solid var(--blue);
-  border-radius: 5px;
-  color: var(--cyan);
-  background: rgba(0,200,255,.09);
-  font: 600 14px Rajdhani,sans-serif;
-  cursor: pointer;
+  display:inline-block;padding:11px 17px;margin:5px 3px 5px 0;
+  border:1px solid var(--blue);border-radius:5px;color:var(--cyan);
+  background:rgba(0,200,255,.09);font:600 14px Rajdhani,sans-serif;cursor:pointer;
 }
-
-.action:hover {
-  color: #00121c;
-  background: var(--cyan);
-  box-shadow: 0 0 18px var(--blue);
+.action:hover{color:#00121c;background:var(--cyan);box-shadow:0 0 18px var(--blue)}
+input:not([type=range]):not([type=file]) {
+  width:100%;padding:13px;margin:8px 0;border:1px solid var(--border);border-radius:5px;
+  outline:none;color:white;background:#061627;font:15px Rajdhani,sans-serif;
 }
-
-input {
-  width: 100%;
-  padding: 13px;
-  margin: 8px 0;
-  border: 1px solid var(--border);
-  border-radius: 5px;
-  outline: none;
-  color: white;
-  background: #061627;
-  font: 15px Rajdhani,sans-serif;
-}
-
-.output {
-  min-height: 75px;
-  margin-top: 12px;
-  padding: 13px;
-  border: 1px solid var(--border);
-  border-radius: 6px;
-  color: #aeeeff;
-  background: rgba(0,0,0,.3);
-  white-space: pre-wrap;
-}
-
+input[type=file]{display:block;width:100%;margin:15px 0;color:var(--text);font:14px Rajdhani,sans-serif}
+.output{min-height:75px;margin-top:12px;padding:13px;border:1px solid var(--border);border-radius:6px;color:#aeeeff;background:rgba(0,0,0,.3);white-space:pre-wrap}
 .radar {
-  position: relative;
-  width: min(240px,75vw);
-  aspect-ratio: 1;
-  margin: 15px auto;
-  border: 2px solid rgba(0,255,240,.5);
-  border-radius: 50%;
-  overflow: hidden;
-  background:
-    linear-gradient(90deg,transparent 49.5%,#00fff044 50%,transparent 50.5%),
-    linear-gradient(transparent 49.5%,#00fff044 50%,transparent 50.5%),
-    repeating-radial-gradient(circle,transparent 0 28px,#00fff044 29px 30px);
-  box-shadow: 0 0 25px #00c8ff33;
+  position:relative;width:min(240px,75vw);aspect-ratio:1;margin:15px auto;border:2px solid rgba(0,255,240,.5);border-radius:50%;overflow:hidden;
+  background:linear-gradient(90deg,transparent 49.5%,#00fff044 50%,transparent 50.5%),linear-gradient(transparent 49.5%,#00fff044 50%,transparent 50.5%),repeating-radial-gradient(circle,transparent 0 28px,#00fff044 29px 30px);
+  box-shadow:0 0 25px #00c8ff33;
 }
-
-.radar::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background: conic-gradient(from 0deg,transparent 0 75%,#00fff055 100%);
-  animation: spin 4s linear infinite;
-  border-radius: 50%;
-}
-
-@keyframes spin { to { transform: rotate(360deg); } }
-
-.voice-circle {
-  width: 105px;
-  height: 105px;
-  display: grid;
-  place-items: center;
-  margin: 15px auto;
-  border: 2px solid var(--cyan);
-  border-radius: 50%;
-  color: var(--cyan);
-  font-size: 38px;
-  box-shadow: 0 0 25px #00c8ff55;
-}
-
-.voice-circle.listening {
-  animation: pulse 1.2s infinite;
-}
-
-@keyframes pulse {
-  50% { box-shadow: 0 0 45px var(--cyan); transform: scale(1.06); }
-}
-
-.meter {
-  height: 9px;
-  margin-top: 12px;
-  border-radius: 10px;
-  overflow: hidden;
-  background: #102b40;
-}
-
-.meter span {
-  display: block;
-  height: 100%;
-  width: 78%;
-  border-radius: inherit;
-  background: linear-gradient(90deg,#0077ff,var(--cyan));
-  box-shadow: 0 0 12px var(--cyan);
-}
-
-.battery-meter {
-  width: 100%;
-  height: 12px;
-  margin-top: 12px;
-  border: 1px solid var(--border);
-  border-radius: 10px;
-  overflow: hidden;
-  background: #102b40;
-}
-
-#batteryBar {
-  height: 100%;
-  width: 0%;
-  background: linear-gradient(90deg,#0077ff,var(--cyan));
-  box-shadow: 0 0 12px var(--cyan);
-  transition: width .5s ease;
-}
-
-footer {
-  padding: 18px;
-  color: #52798c;
-  text-align: center;
-  font-size: 12px;
-  border-top: 1px solid var(--border);
-}
-
-@media(max-width:700px) {
-  .layout { grid-template-columns: 1fr; }
-  nav {
-    display: flex;
-    gap: 5px;
-    overflow-x: auto;
-    padding: 8px;
-    border-right: 0;
-    border-bottom: 1px solid var(--border);
-  }
-  .nav-label { display: none; }
-  nav button {
-    min-width: max-content;
-    width: auto;
-    padding: 10px;
-    font-size: 13px;
-  }
-  main { padding: 17px; }
-  header { padding: 13px; }
-  .logo { font-size: 12px; }
+.radar::after{content:"";position:absolute;inset:0;background:conic-gradient(from 0deg,transparent 0 75%,#00fff055 100%);animation:spin 4s linear infinite;border-radius:50%}
+@keyframes spin{to{transform:rotate(360deg)}}
+.voice-circle{width:105px;height:105px;display:grid;place-items:center;margin:15px auto;border:2px solid var(--cyan);border-radius:50%;color:var(--cyan);font-size:38px;box-shadow:0 0 25px #00c8ff55}
+.voice-circle.listening{animation:pulse 1.2s infinite}
+@keyframes pulse{50%{box-shadow:0 0 45px var(--cyan);transform:scale(1.06)}}
+.meter,.battery-meter{height:10px;margin-top:12px;border-radius:10px;overflow:hidden;background:#102b40}
+.meter span,.battery-fill{display:block;height:100%;border-radius:inherit;background:linear-gradient(90deg,#0077ff,var(--cyan));box-shadow:0 0 12px var(--cyan)}
+.battery-fill{width:0%;transition:width .5s}
+.music-player{text-align:center}
+.music-disc{width:120px;height:120px;margin:15px auto;border:2px solid var(--cyan);border-radius:50%;display:grid;place-items:center;font-size:45px;color:var(--cyan);background:radial-gradient(circle,#0b4560,#03101d 65%);box-shadow:0 0 25px #00c8ff55}
+.music-disc.playing{animation:musicSpin 5s linear infinite}
+@keyframes musicSpin{to{transform:rotate(360deg)}}
+.music-player input[type=range]{accent-color:var(--cyan);padding:0;cursor:pointer;width:100%}
+#musicStatus{color:var(--muted);font-size:14px}
+footer{padding:18px;color:#52798c;text-align:center;font-size:12px;border-top:1px solid var(--border)}
+@media(max-width:700px){
+ .layout{grid-template-columns:1fr}
+ nav{display:flex;gap:5px;overflow-x:auto;padding:8px;border-right:0;border-bottom:1px solid var(--border)}
+ .nav-label{display:none}
+ nav button{min-width:max-content;width:auto;padding:10px;font-size:13px}
+ main{padding:17px}header{padding:13px}.logo{font-size:12px}
 }
 </style>
 </head>
 
 <body>
-
 <header>
-  <div class="logo">MIRACULOUS // MAINFRAME</div>
-  <div class="header-right">
-    <div id="clock">00:00:00</div>
-    <div id="batteryInfo">🔋 Battery: Checking...</div>
-    <div id="batteryStatus">Detecting device...</div>
-    <div>SECURE CONNECTION <span class="status">● ONLINE</span></div>
-  </div>
+ <div class="logo">MIRACULOUS // MAINFRAME</div>
+ <div class="header-right">
+  <div id="clock">00:00:00</div>
+  <div id="batteryInfo">🔋 Battery: Checking...</div>
+  <div id="batteryStatus">Detecting device...</div>
+  <div>SECURE CONNECTION <span class="status">● ONLINE</span></div>
+ </div>
 </header>
 
 <div class="layout">
-
 <nav>
-  <div class="nav-label">MAIN SYSTEM</div>
-  <button class="active" onclick="openPage('dashboard',this)">⌂ Dashboard</button>
-  <button onclick="openPage('scanner',this)">◎ Scanner</button>
-  <button onclick="openPage('kwami',this)">◇ Kwami Database</button>
-  <button onclick="openPage('powers',this)">✧ Power Simulator</button>
-  <button onclick="openPage('transform',this)">◈ Transformation</button>
-  <button onclick="openPage('assistant',this)">◉ AI Assistant</button>
-  <button onclick="openPage('monitor',this)">▤ System Monitor</button>
+ <div class="nav-label">MAIN SYSTEM</div>
+ <button class="active" onclick="openPage('dashboard',this)">⌂ Dashboard</button>
+ <button onclick="openPage('scanner',this)">◎ Scanner</button>
+ <button onclick="openPage('kwami',this)">◇ Kwami Database</button>
+ <button onclick="openPage('powers',this)">✧ Power Simulator</button>
+ <button onclick="openPage('transform',this)">◈ Transformation</button>
+ <button onclick="openPage('assistant',this)">◉ AI Assistant</button>
+ <button onclick="openPage('music',this)">♫ Music Player</button>
+ <button onclick="openPage('monitor',this)">▤ System Monitor</button>
 </nav>
 
 <main>
 
 <section id="dashboard" class="page active">
-  <h1>COMMAND CENTER</h1>
-  <p class="subtitle">Welcome to the Miraculous Mainframe.</p>
-
-  <div class="grid">
-    <div class="panel">
-      <h3>SYSTEM STATUS</h3>
-      <div class="big-number">ONLINE</div>
-      <p class="status">● All systems operational</p>
-    </div>
-
-    <div class="panel">
-      <h3>DEVICE BATTERY</h3>
-      <div class="big-number" id="batteryDashboard">--%</div>
-      <div class="battery-meter"><div id="batteryBar"></div></div>
-      <p id="batteryDashboardStatus">Checking battery...</p>
-    </div>
-
-    <div class="panel">
-      <h3>ENERGY LEVEL</h3>
-      <div class="big-number">87%</div>
-      <div class="meter"><span></span></div>
-    </div>
-
-    <div class="panel">
-      <h3>SECURITY</h3>
-      <div class="big-number">ACTIVE</div>
-      <p>Simulation protection enabled</p>
-    </div>
-  </div>
-
-  <div class="panel" style="margin-top:18px">
-    <h3>MAINFRAME MESSAGE</h3>
-    <p id="welcome">System initialized. Awaiting command.</p>
-  </div>
+ <h1>COMMAND CENTER</h1><p class="subtitle">Welcome to the Miraculous Mainframe.</p>
+ <div class="grid">
+  <div class="panel"><h3>SYSTEM STATUS</h3><div class="big-number">ONLINE</div><p class="status">● All systems operational</p></div>
+  <div class="panel"><h3>DEVICE BATTERY</h3><div class="big-number" id="batteryDashboard">--%</div><div class="battery-meter"><span class="battery-fill" id="batteryBar"></span></div><p id="batteryDashboardStatus">Checking battery...</p></div>
+  <div class="panel"><h3>ENERGY LEVEL</h3><div class="big-number">87%</div><div class="meter"><span style="width:87%"></span></div></div>
+  <div class="panel"><h3>SECURITY</h3><div class="big-number">ACTIVE</div><p>Simulation protection enabled</p></div>
+ </div>
+ <div class="panel" style="margin-top:18px"><h3>MAINFRAME MESSAGE</h3><p>System initialized. Awaiting command.</p></div>
 </section>
 
 <section id="scanner" class="page">
-  <h1>IDENTITY SCANNER</h1>
-  <p class="subtitle">Virtual scanning and detection interface.</p>
-  <div class="panel" style="text-align:center">
-    <div class="radar"></div>
-    <h3 id="scanStatus">SCANNER STANDBY</h3>
-    <button class="action" onclick="startScan()">START SCAN</button>
-    <button class="action" onclick="resetScan()">RESET</button>
-    <div class="output" id="scanOutput">Waiting for scan command...</div>
-  </div>
+ <h1>IDENTITY SCANNER</h1><p class="subtitle">Virtual scanning and detection interface.</p>
+ <div class="panel" style="text-align:center">
+  <div class="radar"></div><h3 id="scanStatus">SCANNER STANDBY</h3>
+  <button class="action" onclick="startScan()">START SCAN</button><button class="action" onclick="resetScan()">RESET</button>
+  <div class="output" id="scanOutput">Waiting for scan command...</div>
+ </div>
 </section>
 
 <section id="kwami" class="page">
-  <h1>KWAMI DATABASE</h1>
-  <p class="subtitle">Fictional character information database.</p>
-  <div class="grid">
-    <div class="panel">
-      <h3>TIKKI</h3><div class="big-number">LADYBUG</div>
-      <p>Miraculous of Creation</p>
-      <button class="action" onclick="showKwami('Tikki','Creation')">VIEW DATA</button>
-    </div>
-    <div class="panel">
-      <h3>PLAGG</h3><div class="big-number">CAT</div>
-      <p>Miraculous of Destruction</p>
-      <button class="action" onclick="showKwami('Plagg','Destruction')">VIEW DATA</button>
-    </div>
-    <div class="panel">
-      <h3>TRIXX</h3><div class="big-number">FOX</div>
-      <p>Miraculous of Illusion</p>
-      <button class="action" onclick="showKwami('Trixx','Illusion')">VIEW DATA</button>
-    </div>
-    <div class="panel">
-      <h3>WAYZZ</h3><div class="big-number">TURTLE</div>
-      <p>Miraculous of Protection</p>
-      <button class="action" onclick="showKwami('Wayzz','Protection')">VIEW DATA</button>
-    </div>
-  </div>
-  <div class="output" id="kwamiOutput">Select a database entry to view details.</div>
+ <h1>KWAMI DATABASE</h1><p class="subtitle">Fictional character information database.</p>
+ <div class="grid">
+  <div class="panel"><h3>TIKKI</h3><div class="big-number">LADYBUG</div><p>Miraculous of Creation</p><button class="action" onclick="showKwami('Tikki','Creation')">VIEW DATA</button></div>
+  <div class="panel"><h3>PLAGG</h3><div class="big-number">CAT</div><p>Miraculous of Destruction</p><button class="action" onclick="showKwami('Plagg','Destruction')">VIEW DATA</button></div>
+  <div class="panel"><h3>TRIXX</h3><div class="big-number">FOX</div><p>Miraculous of Illusion</p><button class="action" onclick="showKwami('Trixx','Illusion')">VIEW DATA</button></div>
+  <div class="panel"><h3>WAYZZ</h3><div class="big-number">TURTLE</div><p>Miraculous of Protection</p><button class="action" onclick="showKwami('Wayzz','Protection')">VIEW DATA</button></div>
+ </div>
+ <div class="output" id="kwamiOutput">Select a database entry to view details.</div>
 </section>
 
 <section id="powers" class="page">
-  <h1>POWER SIMULATOR</h1>
-  <p class="subtitle">Simulated Miraculous abilities. No real powers are activated.</p>
-  <div class="grid">
-    <div class="panel">
-      <h3>LUCKY CHARM</h3><p>Creation ability simulation.</p>
-      <button class="action" onclick="simulatePower('Lucky Charm')">ACTIVATE</button>
-    </div>
-    <div class="panel">
-      <h3>CATACLYSM</h3><p>Destruction ability simulation.</p>
-      <button class="action" onclick="simulatePower('Cataclysm')">ACTIVATE</button>
-    </div>
-    <div class="panel">
-      <h3>MIRAGE</h3><p>Illusion ability simulation.</p>
-      <button class="action" onclick="simulatePower('Mirage')">ACTIVATE</button>
-    </div>
-    <div class="panel">
-      <h3>SHELL-TER</h3><p>Protection ability simulation.</p>
-      <button class="action" onclick="simulatePower('Shell-ter')">ACTIVATE</button>
-    </div>
-  </div>
-  <div class="output" id="powerOutput">Power simulator ready.</div>
+ <h1>POWER SIMULATOR</h1><p class="subtitle">Simulated Miraculous abilities.</p>
+ <div class="grid">
+  <div class="panel"><h3>LUCKY CHARM</h3><p>Creation ability simulation.</p><button class="action" onclick="simulatePower('Lucky Charm')">ACTIVATE</button></div>
+  <div class="panel"><h3>CATACLYSM</h3><p>Destruction ability simulation.</p><button class="action" onclick="simulatePower('Cataclysm')">ACTIVATE</button></div>
+  <div class="panel"><h3>MIRAGE</h3><p>Illusion ability simulation.</p><button class="action" onclick="simulatePower('Mirage')">ACTIVATE</button></div>
+  <div class="panel"><h3>SHELL-TER</h3><p>Protection ability simulation.</p><button class="action" onclick="simulatePower('Shell-ter')">ACTIVATE</button></div>
+ </div>
+ <div class="output" id="powerOutput">Power simulator ready.</div>
 </section>
 
 <section id="transform" class="page">
-  <h1>TRANSFORMATION CHAMBER</h1>
-  <p class="subtitle">Virtual transformation sequence.</p>
-  <div class="panel" style="text-align:center">
-    <div class="big-number" id="transformText">STANDBY</div>
-    <p id="transformDescription">Select a virtual transformation.</p>
-    <button class="action" onclick="transform()">INITIATE TRANSFORMATION</button>
-    <button class="action" onclick="deTransform()">DETRANSFORM</button>
-  </div>
+ <h1>TRANSFORMATION CHAMBER</h1><p class="subtitle">Virtual transformation sequence.</p>
+ <div class="panel" style="text-align:center">
+  <div class="big-number" id="transformText">STANDBY</div><p id="transformDescription">Select a virtual transformation.</p>
+  <button class="action" onclick="transform()">INITIATE TRANSFORMATION</button><button class="action" onclick="deTransform()">DETRANSFORM</button>
+ </div>
 </section>
 
 <section id="assistant" class="page">
-  <h1>AI VOICE ASSISTANT</h1>
-  <p class="subtitle">Speak or type a command to the virtual assistant.</p>
-  <div class="panel" style="text-align:center">
-    <div class="voice-circle" id="voiceCircle">◉</div>
-    <h3 id="voiceStatus">VOICE SYSTEM READY</h3>
-    <button class="action" onclick="startListening()">🎙 START LISTENING</button>
-    <button class="action" onclick="stopListening()">■ STOP</button>
-    <input id="aiInput" placeholder="Type a command here..." onkeydown="if(event.key==='Enter') askAI()">
-    <button class="action" onclick="askAI()">EXECUTE COMMAND</button>
-    <button class="action" onclick="toggleSpeech()" id="speechButton">VOICE RESPONSE: ON</button>
-    <div class="output" id="aiOutput">Assistant initialized. Awaiting your command.</div>
+ <h1>AI VOICE ASSISTANT</h1><p class="subtitle">Speak or type a command.</p>
+ <div class="panel" style="text-align:center">
+  <div class="voice-circle" id="voiceCircle">◉</div><h3 id="voiceStatus">VOICE SYSTEM READY</h3>
+  <button class="action" onclick="startListening()">🎙 START LISTENING</button><button class="action" onclick="stopListening()">■ STOP</button>
+  <input id="aiInput" placeholder="Type a command..." onkeydown="if(event.key==='Enter') askAI()">
+  <button class="action" onclick="askAI()">EXECUTE COMMAND</button>
+  <button class="action" onclick="toggleSpeech()" id="speechButton">VOICE RESPONSE: ON</button>
+  <div class="output" id="aiOutput">Assistant initialized. Awaiting your command.</div>
+ </div>
+ <div class="panel" style="margin-top:15px">
+  <h3>AVAILABLE COMMANDS</h3>
+  <p>• Hello</p><p>• System status</p><p>• Start scan</p><p>• Show Kwami</p><p>• Activate power</p><p>• Transform</p><p>• What time is it?</p><p>• Battery status</p><p>• Play music</p><p>• Pause music</p>
+ </div>
+</section>
+
+<section id="music" class="page">
+ <h1>MAINFRAME MUSIC SYSTEM</h1><p class="subtitle">Audio entertainment module.</p>
+ <div class="panel music-player">
+  <div class="music-disc" id="musicDisc">♫</div>
+  <h2>RUN RABBIT</h2><p class="subtitle">Mollie Elizabeth</p>
+  <p id="musicStatus">MUSIC SYSTEM STANDBY</p>
+
+  <audio id="mainMusic" preload="metadata">
+   <source src="./Run%20Rabbit.mp3" type="audio/mpeg">
+   Your browser does not support audio playback.
+  </audio>
+
+  <button class="action" onclick="playMusic()">▶ PLAY</button>
+  <button class="action" onclick="pauseMusic()">Ⅱ PAUSE</button>
+  <button class="action" onclick="stopMusic()">■ STOP</button>
+
+  <div style="margin-top:20px">
+   <p>VOLUME</p>
+   <input type="range" id="volumeControl" min="0" max="1" step="0.01" value="0.7">
   </div>
-  <div class="panel" style="margin-top:15px">
-    <h3>AVAILABLE COMMANDS</h3>
-    <p>• Hello</p><p>• System status</p><p>• Start scan</p>
-    <p>• Show Kwami</p><p>• Activate power</p>
-    <p>• Transform</p><p>• What time is it?</p>
-    <p>• Battery status</p>
+
+  <div class="panel" style="margin-top:18px;text-align:left">
+   <h3>LOCAL MUSIC FILE</h3>
+   <p>Select <b>Run Rabbit.mp3</b> from your device if automatic loading does not work.</p>
+   <input type="file" id="musicFile" accept=".mp3,audio/mpeg">
+   <p id="fileStatus">Waiting for audio file...</p>
   </div>
+
+  <p id="musicTime">00:00 / 00:00</p>
+ </div>
 </section>
 
 <section id="monitor" class="page">
-  <h1>SYSTEM MONITOR</h1>
-  <p class="subtitle">Live simulated system information.</p>
-  <div class="grid">
-    <div class="panel">
-      <h3>CPU USAGE</h3>
-      <div class="big-number" id="cpu">32%</div>
-      <div class="meter"><span id="cpuBar" style="width:32%"></span></div>
-    </div>
-    <div class="panel">
-      <h3>MEMORY</h3>
-      <div class="big-number">4.2 GB</div>
-      <p>Virtual memory allocation</p>
-    </div>
-    <div class="panel">
-      <h3>DEVICE BATTERY</h3>
-      <div class="big-number" id="batteryMonitor">--%</div>
-      <div class="battery-meter"><div id="batteryBarMonitor"></div></div>
-      <p id="batteryMonitorStatus">Checking battery...</p>
-    </div>
-    <div class="panel">
-      <h3>NETWORK</h3>
-      <div class="big-number">SECURE</div>
-      <p class="status">● Connection simulated</p>
-    </div>
-  </div>
+ <h1>SYSTEM MONITOR</h1><p class="subtitle">System information.</p>
+ <div class="grid">
+  <div class="panel"><h3>CPU USAGE</h3><div class="big-number" id="cpu">32%</div><div class="meter"><span id="cpuBar" style="width:32%"></span></div></div>
+  <div class="panel"><h3>MEMORY</h3><div class="big-number">4.2 GB</div><p>Virtual memory allocation</p></div>
+  <div class="panel"><h3>DEVICE BATTERY</h3><div class="big-number" id="batteryMonitor">--%</div><div class="battery-meter"><span class="battery-fill" id="batteryBarMonitor"></span></div><p id="batteryMonitorStatus">Checking battery...</p></div>
+  <div class="panel"><h3>NETWORK</h3><div class="big-number">SECURE</div><p class="status">● Connection simulated</p></div>
+ </div>
 </section>
 
 </main>
 </div>
 
-<footer>
-  MIRACULOUS MAINFRAME V3.2 // FICTIONAL INTERFACE SIMULATION
-</footer>
+<footer>MIRACULOUS MAINFRAME V3.4 // FICTIONAL INTERFACE SIMULATION</footer>
 
 <script>
-function openPage(id,btn) {
-  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
-  document.getElementById(id).classList.add('active');
-  document.querySelectorAll('nav button').forEach(b=>b.classList.remove('active'));
-  btn.classList.add('active');
+/* NAVIGATION */
+function openPage(id,btn){
+ document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+ document.getElementById(id).classList.add('active');
+ document.querySelectorAll('nav button').forEach(b=>b.classList.remove('active'));
+ btn.classList.add('active');
 }
 
-function updateClock() {
-  document.getElementById('clock').textContent =
-    new Date().toLocaleTimeString();
+/* CLOCK */
+function updateClock(){document.getElementById('clock').textContent=new Date().toLocaleTimeString()}
+setInterval(updateClock,1000);updateClock();
+
+/* BATTERY */
+let deviceBattery=null;
+async function initializeBattery(){
+ const info=document.getElementById('batteryInfo');
+ const status=document.getElementById('batteryStatus');
+ if(!('getBattery' in navigator)){
+  info.textContent='🔋 Battery: Unsupported';status.textContent='Battery information unavailable';updateBatteryDisplay(null);return;
+ }
+ try{
+  deviceBattery=await navigator.getBattery();updateBattery();
+  deviceBattery.addEventListener('levelchange',updateBattery);
+  deviceBattery.addEventListener('chargingchange',updateBattery);
+ }catch(error){
+  info.textContent='🔋 Battery: Unavailable';status.textContent='Battery access unavailable';updateBatteryDisplay(null);
+ }
 }
-setInterval(updateClock,1000);
-updateClock();
-
-/* REAL DEVICE BATTERY */
-let deviceBattery = null;
-
-async function initializeBattery() {
-  const info = document.getElementById('batteryInfo');
-  const status = document.getElementById('batteryStatus');
-
-  if (!('getBattery' in navigator)) {
-    info.textContent = '🔋 Battery: Unsupported';
-    status.textContent = 'Browser does not provide battery access';
-    updateBatteryDisplay(null);
-    return;
-  }
-
-  try {
-    deviceBattery = await navigator.getBattery();
-    updateBattery();
-
-    deviceBattery.addEventListener('levelchange',updateBattery);
-    deviceBattery.addEventListener('chargingchange',updateBattery);
-    deviceBattery.addEventListener('chargingtimechange',updateBattery);
-    deviceBattery.addEventListener('dischargingtimechange',updateBattery);
-  } catch (error) {
-    info.textContent = '🔋 Battery: Unavailable';
-    status.textContent = 'Battery access is blocked or unavailable';
-    updateBatteryDisplay(null);
-  }
+function updateBattery(){
+ if(!deviceBattery)return;
+ const percentage=Math.round(deviceBattery.level*100),charging=deviceBattery.charging;
+ document.getElementById('batteryInfo').textContent='🔋 Battery: '+percentage+'%';
+ document.getElementById('batteryStatus').textContent=charging?'⚡ CHARGING':'DISCHARGING';
+ updateBatteryDisplay(percentage,charging);
 }
-
-function updateBattery() {
-  if (!deviceBattery) return;
-
-  const percentage = Math.round(deviceBattery.level * 100);
-  const charging = deviceBattery.charging;
-
-  document.getElementById('batteryInfo').textContent =
-    '🔋 Battery: ' + percentage + '%';
-
-  document.getElementById('batteryStatus').textContent =
-    charging ? '⚡ CHARGING' : 'DISCHARGING';
-
-  updateBatteryDisplay(percentage,charging);
+function updateBatteryDisplay(percentage,charging=false){
+ ['batteryDashboard','batteryMonitor'].forEach(id=>document.getElementById(id).textContent=percentage===null?'N/A':percentage+'%');
+ ['batteryBar','batteryBarMonitor'].forEach(id=>document.getElementById(id).style.width=percentage===null?'0%':percentage+'%');
+ ['batteryDashboardStatus','batteryMonitorStatus'].forEach(id=>document.getElementById(id).textContent=percentage===null?'Battery information unavailable':charging?'⚡ Device is charging':'Device is discharging');
 }
-
-function updateBatteryDisplay(percentage,charging=false) {
-  const labels = ['batteryDashboard','batteryMonitor'];
-  const bars = ['batteryBar','batteryBarMonitor'];
-  const statuses = ['batteryDashboardStatus','batteryMonitorStatus'];
-
-  labels.forEach(id => {
-    document.getElementById(id).textContent =
-      percentage === null ? 'N/A' : percentage + '%';
-  });
-
-  bars.forEach(id => {
-    document.getElementById(id).style.width =
-      percentage === null ? '0%' : percentage + '%';
-  });
-
-  statuses.forEach(id => {
-    document.getElementById(id).textContent =
-      percentage === null
-        ? 'Real battery data unavailable in this browser.'
-        : charging ? '⚡ Device is charging' : 'Device is discharging';
-  });
-}
-
 initializeBattery();
 
 /* SCANNER */
-function startScan() {
-  document.getElementById('scanStatus').textContent='SCANNING...';
-  document.getElementById('scanOutput').textContent='Analyzing virtual scan...';
+function startScan(){
+ document.getElementById('scanStatus').textContent='SCANNING...';
+ document.getElementById('scanOutput').textContent='Analyzing virtual scan...';
+ setTimeout(()=>{
+  document.getElementById('scanStatus').textContent='SCAN COMPLETE';
+  document.getElementById('scanOutput').textContent='Virtual scan complete.\nNo real-world identity or objects were scanned.';
+ },1800);
+}
+function resetScan(){document.getElementById('scanStatus').textContent='SCANNER STANDBY';document.getElementById('scanOutput').textContent='Waiting for scan command...'}
 
-  setTimeout(()=>{
-    document.getElementById('scanStatus').textContent='SCAN COMPLETE';
-    document.getElementById('scanOutput').textContent=
-      'Virtual scan complete.\nNo real-world identity or objects were scanned.';
-  },1800);
+/* KWAMI */
+function showKwami(name,power){
+ document.getElementById('kwamiOutput').textContent='DATABASE ENTRY: '+name+'\nMiraculous ability: '+power+'\nStatus: Fictional database record loaded.';
 }
 
-function resetScan() {
-  document.getElementById('scanStatus').textContent='SCANNER STANDBY';
-  document.getElementById('scanOutput').textContent='Waiting for scan command...';
-}
-
-/* KWAMI DATABASE */
-function showKwami(name,power) {
-  document.getElementById('kwamiOutput').textContent=
-    'DATABASE ENTRY: '+name+
-    '\nMiraculous ability: '+power+
-    '\nStatus: Fictional database record loaded.';
-}
-
-/* POWER SIMULATOR */
-function simulatePower(power) {
-  document.getElementById('powerOutput').textContent=
-    'SIMULATION: '+power.toUpperCase()+
-    '\nVirtual ability sequence activated.\nSimulation complete.';
+/* POWER */
+function simulatePower(power){
+ document.getElementById('powerOutput').textContent='SIMULATION: '+power.toUpperCase()+'\nVirtual ability sequence activated.\nSimulation complete.';
 }
 
 /* TRANSFORMATION */
-function transform() {
-  document.getElementById('transformText').textContent='TRANSFORMING...';
-  document.getElementById('transformDescription').textContent=
-    'Virtual transformation sequence initiated.';
-
-  setTimeout(()=>{
-    document.getElementById('transformText').textContent='TRANSFORMATION COMPLETE';
-    document.getElementById('transformDescription').textContent=
-      'Virtual character transformation complete.';
-  },2200);
+function transform(){
+ document.getElementById('transformText').textContent='TRANSFORMING...';
+ document.getElementById('transformDescription').textContent='Virtual transformation sequence initiated.';
+ setTimeout(()=>{
+  document.getElementById('transformText').textContent='TRANSFORMATION COMPLETE';
+  document.getElementById('transformDescription').textContent='Virtual character transformation complete.';
+ },2200);
+}
+function deTransform(){
+ document.getElementById('transformText').textContent='STANDBY';
+ document.getElementById('transformDescription').textContent='Virtual transformation ended.';
 }
 
-function deTransform() {
-  document.getElementById('transformText').textContent='STANDBY';
-  document.getElementById('transformDescription').textContent=
-    'Virtual transformation ended.';
+/* MUSIC PLAYER */
+const music=document.getElementById('mainMusic');
+const musicDisc=document.getElementById('musicDisc');
+const musicStatus=document.getElementById('musicStatus');
+const fileStatus=document.getElementById('fileStatus');
+music.volume=.7;
+
+function playMusic(){
+ music.play().then(()=>{
+  musicStatus.textContent='♫ NOW PLAYING: RUN RABBIT';
+  musicDisc.classList.add('playing');
+ }).catch(()=>{
+  musicStatus.textContent='Cannot play music. Select Run Rabbit.mp3 below.';
+ });
 }
+function pauseMusic(){
+ music.pause();musicStatus.textContent='MUSIC PAUSED';musicDisc.classList.remove('playing');
+}
+function stopMusic(){
+ music.pause();music.currentTime=0;musicStatus.textContent='MUSIC STOPPED';musicDisc.classList.remove('playing');
+}
+
+/* SELECT LOCAL AUDIO FILE */
+let selectedAudioURL=null;
+document.getElementById('musicFile').addEventListener('change',function(){
+ const file=this.files[0];
+ if(!file)return;
+
+ if(file.name.toLowerCase()!=='run rabbit.mp3'){
+  fileStatus.textContent='Please select a file named Run Rabbit.mp3';
+  this.value='';
+  return;
+ }
+
+ if(selectedAudioURL)URL.revokeObjectURL(selectedAudioURL);
+ selectedAudioURL=URL.createObjectURL(file);
+ music.src=selectedAudioURL;
+ music.load();
+ fileStatus.textContent='✓ Run Rabbit.mp3 loaded successfully!';
+ musicStatus.textContent='AUDIO FILE READY';
+});
+
+document.getElementById('volumeControl').addEventListener('input',function(){music.volume=Number(this.value)});
+music.addEventListener('ended',()=>{musicStatus.textContent='PLAYBACK COMPLETE';musicDisc.classList.remove('playing')});
+music.addEventListener('error',()=>{musicStatus.textContent='AUDIO FILE NOT FOUND - SELECT IT BELOW'});
+music.addEventListener('timeupdate',()=>{
+ const formatTime=seconds=>{
+  if(!Number.isFinite(seconds))return '00:00';
+  return String(Math.floor(seconds/60)).padStart(2,'0')+':'+String(Math.floor(seconds%60)).padStart(2,'0');
+ };
+ document.getElementById('musicTime').textContent=formatTime(music.currentTime)+' / '+formatTime(music.duration);
+});
 
 /* VOICE ASSISTANT */
-let speechEnabled=true;
-let recognition=null;
-
-const SpeechRecognition =
-  window.SpeechRecognition || window.webkitSpeechRecognition;
-
-if (SpeechRecognition) {
-  recognition=new SpeechRecognition();
-  recognition.lang='en-US';
-  recognition.continuous=false;
-  recognition.interimResults=false;
-
-  recognition.onstart=()=>{
-    document.getElementById('voiceStatus').textContent='LISTENING...';
-    document.getElementById('voiceCircle').classList.add('listening');
-  };
-
-  recognition.onresult=event=>{
-    document.getElementById('aiInput').value=
-      event.results[0][0].transcript;
-    askAI();
-  };
-
-  recognition.onerror=event=>{
-    document.getElementById('voiceStatus').textContent=
-      'VOICE ERROR: '+event.error;
-    document.getElementById('voiceCircle').classList.remove('listening');
-  };
-
-  recognition.onend=()=>{
-    document.getElementById('voiceCircle').classList.remove('listening');
-    document.getElementById('voiceStatus').textContent='VOICE SYSTEM READY';
-  };
-}
-
-function startListening() {
-  if (!recognition) {
-    respond('Speech recognition is not supported in this browser. Please type your command.');
-    return;
-  }
-
-  try { recognition.start(); }
-  catch(error) { respond('Voice recognition is already active. Please wait.'); }
-}
-
-function stopListening() {
-  if (recognition) recognition.stop();
+let speechEnabled=true,recognition=null;
+const SpeechRecognition=window.SpeechRecognition||window.webkitSpeechRecognition;
+if(SpeechRecognition){
+ recognition=new SpeechRecognition();recognition.lang='en-US';recognition.continuous=false;recognition.interimResults=false;
+ recognition.onstart=()=>{
+  document.getElementById('voiceStatus').textContent='LISTENING...';
+  document.getElementById('voiceCircle').classList.add('listening');
+ };
+ recognition.onresult=event=>{document.getElementById('aiInput').value=event.results[0][0].transcript;askAI()};
+ recognition.onerror=event=>{
+  document.getElementById('voiceStatus').textContent='VOICE ERROR: '+event.error;
+  document.getElementById('voiceCircle').classList.remove('listening');
+ };
+ recognition.onend=()=>{
   document.getElementById('voiceCircle').classList.remove('listening');
   document.getElementById('voiceStatus').textContent='VOICE SYSTEM READY';
+ };
+}
+function startListening(){
+ if(!recognition){respond('Speech recognition is not supported. Please type your command.');return}
+ try{recognition.start()}catch(error){respond('Voice recognition is already active.')}
+}
+function stopListening(){if(recognition)recognition.stop();document.getElementById('voiceCircle').classList.remove('listening');document.getElementById('voiceStatus').textContent='VOICE SYSTEM READY'}
+function toggleSpeech(){
+ speechEnabled=!speechEnabled;
+ document.getElementById('speechButton').textContent='VOICE RESPONSE: '+(speechEnabled?'ON':'OFF');
+ if(!speechEnabled&&window.speechSynthesis)speechSynthesis.cancel();
+}
+function respond(message){
+ document.getElementById('aiOutput').textContent=message;
+ if(speechEnabled&&'speechSynthesis' in window){
+  speechSynthesis.cancel();
+  const utterance=new SpeechSynthesisUtterance(message);utterance.rate=1;utterance.pitch=.9;speechSynthesis.speak(utterance);
+ }
+}
+function askAI(){
+ const input=document.getElementById('aiInput').value.trim().toLowerCase();
+ if(!input){respond('Please enter a command.');return}
+ if(input.includes('hello')||input==='hi'){respond('Hello. Miraculous Mainframe is online. How may I assist you?')}
+ else if(input.includes('battery')){
+  if(deviceBattery){const level=Math.round(deviceBattery.level*100);respond('Your device battery is at '+level+' percent. '+(deviceBattery.charging?'Your device is charging.':'Your device is not charging.'))}
+  else respond('Device battery information is unavailable.');
+ }
+ else if(input.includes('play music')||input.includes('play song')){playMusic();respond('Playing Run Rabbit by Mollie Elizabeth.')}
+ else if(input.includes('pause music')||input.includes('pause song')){pauseMusic();respond('Music paused.')}
+ else if(input.includes('stop music')||input.includes('stop song')){stopMusic();respond('Music stopped.')}
+ else if(input.includes('status'))respond('All virtual systems are operational. Security is active.')
+ else if(input.includes('scan')){startScan();respond('Scanner simulation initiated.')}
+ else if(input.includes('kwami')){document.getElementById('kwamiOutput').textContent='Available records: Tikki, Plagg, Trixx, and Wayzz.';respond('Kwami database loaded. Four records are available.')}
+ else if(input.includes('power')){simulatePower('Lucky Charm');respond('Power simulator activated.')}
+ else if(input.includes('transform')){transform();respond('Virtual transformation sequence initiated.')}
+ else if(input.includes('time'))respond('The current time is '+new Date().toLocaleTimeString())
+ else if(input.includes('help')||input.includes('commands'))respond('Available commands are hello, status, scan, Kwami, power, transform, time, battery status, play music, pause music, and stop music.')
+ else respond('Command not recognized. Say help to hear the available commands.');
 }
 
-function toggleSpeech() {
-  speechEnabled=!speechEnabled;
-  document.getElementById('speechButton').textContent=
-    'VOICE RESPONSE: '+(speechEnabled?'ON':'OFF');
-
-  if (!speechEnabled && window.speechSynthesis) {
-    speechSynthesis.cancel();
-  }
-}
-
-function respond(message) {
-  document.getElementById('aiOutput').textContent=message;
-
-  if (speechEnabled && 'speechSynthesis' in window) {
-    speechSynthesis.cancel();
-    const utterance=new SpeechSynthesisUtterance(message);
-    utterance.rate=1;
-    utterance.pitch=.9;
-    speechSynthesis.speak(utterance);
-  }
-}
-
-function askAI() {
-  const input=document.getElementById('aiInput').value.trim().toLowerCase();
-
-  if (!input) {
-    respond('Please enter a command.');
-    return;
-  }
-
-  if (input.includes('hello') || input.includes('hi')) {
-    respond('Hello. Miraculous Mainframe is online. How may I assist you?');
-  }
-  else if (input.includes('battery')) {
-    if (deviceBattery) {
-      const level=Math.round(deviceBattery.level*100);
-      respond('Your device battery is at '+level+' percent. '+
-        (deviceBattery.charging?'Your device is charging.':'Your device is not charging.'));
-    } else {
-      respond('Real device battery information is unavailable in this browser.');
-    }
-  }
-  else if (input.includes('status')) {
-    respond('All virtual systems are operational. Security is active.');
-  }
-  else if (input.includes('scan')) {
-    startScan();
-    respond('Scanner simulation initiated.');
-  }
-  else if (input.includes('kwami')) {
-    document.getElementById('kwamiOutput').textContent=
-      'Available records: Tikki, Plagg, Trixx, and Wayzz.';
-    respond('Kwami database loaded. Four records are available.');
-  }
-  else if (input.includes('power')) {
-    simulatePower('Lucky Charm');
-    respond('Power simulator activated. This is a virtual simulation.');
-  }
-  else if (input.includes('transform')) {
-    transform();
-    respond('Virtual transformation sequence initiated.');
-  }
-  else if (input.includes('time')) {
-    respond('The current time is '+new Date().toLocaleTimeString());
-  }
-  else if (input.includes('help') || input.includes('commands')) {
-    respond('Available commands are hello, status, scan, Kwami, power, transform, time, and battery status.');
-  }
-  else {
-    respond('Command not recognized. Say help to hear the available commands.');
-  }
-}
-
-/* SIMULATED CPU MONITOR */
-let cpuValue=32;
-
+/* SIMULATED CPU */
 setInterval(()=>{
-  cpuValue=Math.floor(20+Math.random()*65);
-  document.getElementById('cpu').textContent=cpuValue+'%';
-  document.getElementById('cpuBar').style.width=cpuValue+'%';
+ const value=Math.floor(20+Math.random()*65);
+ document.getElementById('cpu').textContent=value+'%';
+ document.getElementById('cpuBar').style.width=value+'%';
 },2500);
 </script>
-
 </body>
 </html>
