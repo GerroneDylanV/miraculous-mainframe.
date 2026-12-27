@@ -1,0 +1,630 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Human Belief Evolution Simulator</title>
+
+<style>
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: #080c16;
+  color: white;
+  font-family: Arial, sans-serif;
+  min-height: 100vh;
+}
+
+header {
+  padding: 20px;
+  text-align: center;
+  background: #111a2c;
+  border-bottom: 1px solid #26344c;
+}
+
+header h1 {
+  font-size: 22px;
+  letter-spacing: 2px;
+}
+
+header p {
+  color: #9baec8;
+  font-size: 12px;
+}
+
+main {
+  max-width: 850px;
+  margin: auto;
+  padding: 20px;
+}
+
+.scene {
+  height: 440px;
+  background:
+    radial-gradient(circle at 50% 55%,
+      color-mix(in srgb, var(--accent) 35%, transparent),
+      transparent 45%),
+    linear-gradient(160deg, #17243a, #080c16);
+  border: 1px solid #34435c;
+  border-radius: 18px;
+  position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  perspective: 900px;
+  overflow: hidden;
+  transition: background 1s;
+}
+
+.floor {
+  position: absolute;
+  width: 300px;
+  height: 55px;
+  bottom: 35px;
+  border-radius: 50%;
+  background: var(--accent);
+  opacity: .18;
+  filter: blur(15px);
+}
+
+/* 3D-style human */
+
+.man {
+  width: 220px;
+  height: 390px;
+  position: relative;
+  transform-style: preserve-3d;
+  transform: rotateY(-15deg);
+  animation: float 4s ease-in-out infinite;
+}
+
+@keyframes float {
+  0%,100% { transform: rotateY(-15deg) translateY(0); }
+  50% { transform: rotateY(15deg) translateY(-8px); }
+}
+
+.head {
+  position: absolute;
+  top: 5px;
+  left: 72px;
+  width: 78px;
+  height: 88px;
+  border-radius: 45% 45% 43% 43%;
+  background: linear-gradient(110deg,#f2c7a5,#b87957);
+  box-shadow: inset -9px -5px 12px #8b503b;
+  z-index: 5;
+}
+
+.hair {
+  position: absolute;
+  top: -5px;
+  left: -2px;
+  width: 82px;
+  height: 35px;
+  border-radius: 50% 50% 20% 20%;
+  background: linear-gradient(120deg,#24202a,#08090d);
+}
+
+.eye {
+  position: absolute;
+  top: 43px;
+  width: 7px;
+  height: 5px;
+  background: #17151a;
+  border-radius: 50%;
+}
+
+.eye.left { left: 21px; }
+.eye.right { right: 21px; }
+
+.nose {
+  position: absolute;
+  top: 48px;
+  left: 36px;
+  width: 7px;
+  height: 12px;
+  border-radius: 50%;
+  background: #c28c6b;
+}
+
+.mouth {
+  position: absolute;
+  top: 68px;
+  left: 31px;
+  width: 16px;
+  height: 4px;
+  border-bottom: 2px solid #773e39;
+  border-radius: 50%;
+}
+
+.ear {
+  position: absolute;
+  top: 38px;
+  width: 13px;
+  height: 23px;
+  border-radius: 50%;
+  background: #c58b69;
+}
+
+.ear.left { left: -8px; }
+.ear.right { right: -8px; }
+
+.neck {
+  position: absolute;
+  top: 79px;
+  left: 94px;
+  width: 34px;
+  height: 35px;
+  background: #c48b68;
+  z-index: 2;
+}
+
+.body {
+  position: absolute;
+  top: 105px;
+  left: 52px;
+  width: 118px;
+  height: 130px;
+  border-radius: 25px 25px 12px 12px;
+  background: linear-gradient(100deg,#344a6a,#17263d,#0d1729);
+  box-shadow: inset -12px 0 15px #080e19;
+  z-index: 3;
+}
+
+.shirt {
+  position: absolute;
+  left: 44px;
+  top: 0;
+  width: 30px;
+  height: 80px;
+  background: #d8e0eb;
+  clip-path: polygon(0 0,100% 0,60% 100%,40% 100%);
+}
+
+.arm {
+  position: absolute;
+  top: 115px;
+  width: 35px;
+  height: 125px;
+  border-radius: 20px;
+  background: linear-gradient(90deg,#c18a69,#e0b18b,#a76d51);
+  z-index: 2;
+}
+
+.arm.left {
+  left: 23px;
+  transform: rotate(8deg);
+}
+
+.arm.right {
+  right: 20px;
+  transform: rotate(-8deg);
+}
+
+.leg {
+  position: absolute;
+  top: 225px;
+  width: 43px;
+  height: 125px;
+  background: linear-gradient(90deg,#18253a,#35435b);
+  border-radius: 10px;
+  z-index: 1;
+}
+
+.leg.left { left: 64px; }
+.leg.right { left: 116px; }
+
+.shoe {
+  position: absolute;
+  top: 340px;
+  width: 55px;
+  height: 23px;
+  border-radius: 10px 15px 5px 5px;
+  background: #080b12;
+  z-index: 2;
+}
+
+.shoe.left { left: 53px; }
+.shoe.right { left: 111px; }
+
+/* Thought bubble */
+
+.thought {
+  background: #ffffff;
+  color: #182235;
+  padding: 15px;
+  border-radius: 15px;
+  position: absolute;
+  top: 25px;
+  right: 20px;
+  width: 220px;
+  box-shadow: 0 5px 25px #0006;
+  z-index: 10;
+  font-size: 13px;
+}
+
+.thought strong {
+  display: block;
+  margin-bottom: 8px;
+  color: #263e65;
+}
+
+.panel {
+  margin-top: 18px;
+  padding: 20px;
+  background: #111a2c;
+  border: 1px solid #283751;
+  border-radius: 15px;
+}
+
+.stage {
+  color: var(--accent);
+  font-size: 12px;
+  letter-spacing: 2px;
+}
+
+h2 {
+  margin: 10px 0;
+}
+
+.description {
+  color: #bdc9da;
+  line-height: 1.6;
+  font-size: 14px;
+}
+
+.reflection {
+  padding: 13px;
+  background: #1b2940;
+  border-left: 3px solid var(--accent);
+  margin-top: 15px;
+  line-height: 1.5;
+  font-size: 13px;
+}
+
+.progress {
+  height: 7px;
+  background: #29364a;
+  border-radius: 10px;
+  overflow: hidden;
+  margin: 15px 0;
+}
+
+.progress div {
+  height: 100%;
+  background: var(--accent);
+  width: 0%;
+  transition: width .5s;
+}
+
+.controls {
+  display: flex;
+  gap: 10px;
+  margin-top: 18px;
+  flex-wrap: wrap;
+}
+
+button {
+  flex: 1;
+  min-width: 90px;
+  padding: 13px;
+  border: 1px solid #40516b;
+  border-radius: 9px;
+  background: #202e45;
+  color: white;
+  cursor: pointer;
+}
+
+button:hover {
+  background: var(--accent);
+  color: #08101b;
+}
+
+button:disabled {
+  opacity: .35;
+  cursor: not-allowed;
+}
+
+input[type=range] {
+  width: 100%;
+  accent-color: var(--accent);
+  margin-top: 15px;
+}
+
+footer {
+  text-align: center;
+  padding: 20px;
+  color: #74849e;
+  font-size: 11px;
+}
+
+@media(max-width:550px) {
+  .thought {
+    width: 155px;
+    font-size: 11px;
+    right: 8px;
+    top: 10px;
+  }
+
+  .scene { height: 430px; }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<h1>HUMAN BELIEF SIMULATOR</h1>
+<p>THE JOURNEY OF HUMAN RELIGIOUS THOUGHT</p>
+</header>
+
+<main>
+
+<div class="scene" id="scene" style="--accent:#8294a8">
+
+  <div class="floor"></div>
+
+  <div class="thought">
+    <strong id="thoughtTitle">Human Thoughts</strong>
+    <span id="thought">What do I believe about existence?</span>
+  </div>
+
+  <div class="man">
+
+    <div class="head">
+      <div class="hair"></div>
+      <div class="ear left"></div>
+      <div class="ear right"></div>
+      <div class="eye left"></div>
+      <div class="eye right"></div>
+      <div class="nose"></div>
+      <div class="mouth"></div>
+    </div>
+
+    <div class="neck"></div>
+
+    <div class="arm left"></div>
+    <div class="arm right"></div>
+
+    <div class="body">
+      <div class="shirt"></div>
+    </div>
+
+    <div class="leg left"></div>
+    <div class="leg right"></div>
+
+    <div class="shoe left"></div>
+    <div class="shoe right"></div>
+
+  </div>
+</div>
+
+<div class="panel">
+
+  <div class="stage" id="stageNumber">STAGE 01 / 07</div>
+
+  <h2 id="stageName">Atheism</h2>
+
+  <div class="description" id="description">
+    The man does not believe that a god exists.
+    He explores existence through evidence, reason,
+    and human experience.
+  </div>
+
+  <div class="reflection">
+    <strong>Personal reflection</strong>
+    <p id="reflection">
+      "I want to understand the world through what
+      I can observe and investigate."
+    </p>
+  </div>
+
+  <div class="reflection">
+    <strong>Possible decision</strong>
+    <p id="decision">
+      Continue exploring questions about life and existence.
+    </p>
+  </div>
+
+  <div class="progress">
+    <div id="progressBar"></div>
+  </div>
+
+  <div id="counter">1 of 7 perspectives</div>
+
+  <input
+    type="range"
+    id="slider"
+    min="0"
+    max="6"
+    value="0"
+    oninput="goTo(Number(this.value))"
+  >
+
+  <div class="controls">
+    <button id="previous" onclick="previous()">Previous</button>
+    <button id="auto" onclick="toggleAuto()">Auto Play</button>
+    <button id="next" onclick="next()">Next</button>
+  </div>
+
+  <button style="width:100%;margin-top:10px"
+    onclick="resetSimulation()">
+    Restart Journey
+  </button>
+
+</div>
+
+</main>
+
+<footer>
+HUMAN BELIEF SIMULATOR V1.0
+<br>
+An educational exploration of different worldviews.
+</footer>
+
+<script>
+
+const stages = [
+
+{
+ name:"Atheism",
+ color:"#8294a8",
+ thought:"What if there is no god? How can I understand existence?",
+ description:"The man does not believe that any gods exist. He explores life through evidence, reason, science, and personal values.",
+ reflection:"I do not believe in a god. I want to understand the universe through observation and reasoning.",
+ decision:"Continue learning about the world and examining evidence."
+},
+
+{
+ name:"Agnostic Atheism",
+ color:"#61a6c8",
+ thought:"I don't believe in a god, but can I know for certain?",
+ description:"He does not believe in a god but acknowledges that the existence of a god may be unknown or unknowable.",
+ reflection:"I currently do not believe, but I recognize the limits of human knowledge.",
+ decision:"Remain open to examining new arguments and evidence."
+},
+
+{
+ name:"Agnosticism",
+ color:"#66b8b2",
+ thought:"Is there a higher power? Can humans actually know?",
+ description:"He considers the existence of a god uncertain and does not claim to know the answer.",
+ reflection:"I have questions, and I am not certain what the ultimate answer is.",
+ decision:"Explore different philosophical explanations."
+},
+
+{
+ name:"Spiritual Exploration",
+ color:"#a58bd6",
+ thought:"Could there be something beyond what I can see?",
+ description:"He begins exploring spirituality, purpose, meaning, and different ideas about existence.",
+ reflection:"I want to understand whether spirituality has meaning in human life.",
+ decision:"Study spiritual ideas and different traditions."
+},
+
+{
+ name:"Agnostic Theism",
+ color:"#d4b26b",
+ thought:"I believe there may be a higher power, but I still have questions.",
+ description:"He believes in a god or higher power while acknowledging uncertainty about its nature or existence.",
+ reflection:"I have faith, but I also recognize that some things remain uncertain.",
+ decision:"Explore faith while continuing to ask questions."
+},
+
+{
+ name:"Theism",
+ color:"#e6a15c",
+ thought:"I believe that a god exists. What does this mean for my life?",
+ description:"He believes in the existence of at least one god, although he may not belong to an organized religion.",
+ reflection:"My belief in a higher power influences how I understand existence.",
+ decision:"Explore the meaning of faith and its role in everyday life."
+},
+
+{
+ name:"Religious Belief",
+ color:"#e7c76f",
+ thought:"How can I express my faith and live according to its teachings?",
+ description:"He follows a religious worldview and may participate in traditions, worship, prayer, and a religious community.",
+ reflection:"My faith is an important part of how I understand life and my relationship with the divine.",
+ decision:"Practice my faith, learn its teachings, and respect the beliefs of others."
+}
+
+];
+
+let current = 0;
+let timer = null;
+
+function goTo(index) {
+
+  current = Math.max(0,Math.min(6,index));
+
+  const s = stages[current];
+
+  document.documentElement.style.setProperty(
+    "--accent",s.color
+  );
+
+  document.getElementById("stageName").textContent = s.name;
+  document.getElementById("stageNumber").textContent =
+    "STAGE " + String(current+1).padStart(2,"0") + " / 07";
+
+  document.getElementById("thoughtTitle").textContent =
+    "His thoughts";
+
+  document.getElementById("thought").textContent =
+    s.thought;
+
+  document.getElementById("description").textContent =
+    s.description;
+
+  document.getElementById("reflection").textContent =
+    '"' + s.reflection + '"';
+
+  document.getElementById("decision").textContent =
+    s.decision;
+
+  document.getElementById("progressBar").style.width =
+    ((current+1)/7*100) + "%";
+
+  document.getElementById("counter").textContent =
+    (current+1) + " of 7 perspectives";
+
+  document.getElementById("slider").value = current;
+
+  document.getElementById("previous").disabled =
+    current === 0;
+
+  document.getElementById("next").disabled =
+    current === 6;
+
+}
+
+function next() {
+  if(current < 6) goTo(current+1);
+  if(current === 6) stopAuto();
+}
+
+function previous() {
+  goTo(current-1);
+}
+
+function toggleAuto() {
+
+  if(timer) {
+    stopAuto();
+    return;
+  }
+
+  document.getElementById("auto").textContent = "Pause";
+
+  timer = setInterval(() => {
+    if(current < 6) {
+      next();
+    } else {
+      stopAuto();
+    }
+  },3500);
+
+}
+
+function stopAuto() {
+  clearInterval(timer);
+  timer = null;
+  document.getElementById("auto").textContent = "Auto Play";
+}
+
+function resetSimulation() {
+  stopAuto();
+  goTo(0);
+}
+
+goTo(0);
+
+</script>
+
+</body>
+</html>
